@@ -64,7 +64,7 @@
   var uid = 0;
 
   /* ---------- section renderers ---------- */
-  var KIND = { prose: "read", cards: "explore", map: "visual map", cycle: "cycle", flow: "flowchart", decide: "decision tree", timeline: "timeline", lens: "perspectives", spectrum: "spectrum", flip: "flip cards", steps: "step by step", table: "comparison", matrix: "matrix", check: "self-check", scale: "balance", pyramid: "levels", wheel: "word wheel", builder: "builder", quiz: "quiz", vs: "contrast" };
+  var KIND = { prose: "read", cards: "explore", map: "visual map", cycle: "cycle", flow: "flowchart", decide: "decision tree", timeline: "timeline", lens: "perspectives", spectrum: "spectrum", flip: "flip cards", steps: "step by step", table: "comparison", matrix: "matrix", check: "self-check", scale: "balance", pyramid: "levels", wheel: "word wheel", builder: "builder", quiz: "quiz", vs: "contrast", morph: "transformation", gift: "animation", build: "foundation", descent: "descent" };
   var RENDER = {};
   var WIRE = {};
 
@@ -360,6 +360,101 @@
       $("[data-out]", el).innerHTML = '<div class="verse">' + refEl(it.r) + H(it.promise) + '</div><div class="decl">' + H(it.decl) + "</div>" + (it.why ? '<p class="muted">' + H(it.why) + "</p>" : "");
     }
     el.addEventListener("click", function (e) { var b = e.target.closest("[data-b]"); if (b) pick(+b.getAttribute("data-b")); });
+    pick(0);
+  };
+
+  /* morph: the same nodes move between two arrangements (e.g. a ladder and a body) */
+  RENDER.morph = function (s) {
+    function box(n, i) {
+      var p = n.a, w = n.w || 150;
+      return '<g class="mn' + (n.head ? " head" : "") + '" data-m="' + i + '" style="transform:translate(' + p[0] + "px," + p[1] + 'px)"><rect x="' + (-w / 2) + '" y="-21" width="' + w + '" height="42" rx="' + (n.head ? 21 : 10) + '"/>' + wrapSvg(T(n.h), 0, 0, 22, 13) + "</g>";
+    }
+    var head = s.nodes.filter(function (n) { return n.head; })[0], lad = "", bod = "";
+    s.rails.forEach(function (x) { lad += '<line x1="' + x + '" y1="20" x2="' + x + '" y2="430"/>'; });
+    s.nodes.forEach(function (n) { if (!n.head) lad += '<line x1="' + s.rails[0] + '" y1="' + n.a[1] + '" x2="' + s.rails[1] + '" y2="' + n.a[1] + '"/>'; });
+    bod += '<ellipse cx="300" cy="290" rx="235" ry="118" class="ring"/>';
+    s.nodes.forEach(function (n) { if (!n.head) bod += '<path class="lig" d="M' + head.b[0] + " " + head.b[1] + " Q 300 " + ((head.b[1] + n.b[1]) / 2 + 30) + " " + n.b[0] + " " + n.b[1] + '"/>'; });
+    var svg = '<svg viewBox="0 0 600 450" role="img" aria-label="' + esc(T(s.title)) + '"><g class="m-lad">' + lad + '</g><g class="m-bod">' + bod + "</g>" + s.nodes.map(box).join("") + "</svg>";
+    return '<div class="morph st-0"><div class="chips">' + s.states.map(function (st, i) { return '<button class="chip" type="button" data-ms="' + i + '">' + H(st.name) + "</button>"; }).join("") + '<button class="btn ghost" type="button" data-mplay>▶ ' + U("playAnim") + '</button></div><div class="morph-grid"><div class="morph-fig">' + svg + '</div><div data-out></div></div></div>';
+  };
+  WIRE.morph = function (el, s) {
+    var cur = 0, timer = null, wrap = $(".morph", el);
+    function pick(i) {
+      cur = i; wrap.className = "morph st-" + i;
+      $$("[data-ms]", el).forEach(function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-ms") === i)); });
+      $$(".mn", el).forEach(function (g) { var n = s.nodes[+g.getAttribute("data-m")], p = i ? n.b : n.a; g.style.transform = "translate(" + p[0] + "px," + p[1] + "px)"; });
+      var st = s.states[i];
+      $("[data-out]", el).innerHTML = '<div class="panel hi detail"><span class="label">' + H(st.tag) + "</span><h3>" + H(st.name) + "</h3>" + refEl(st.r) + paras(L(st.p)) + "</div>";
+    }
+    el.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-ms]"); if (b) { clearInterval(timer); pick(+b.getAttribute("data-ms")); }
+      if (e.target.closest("[data-mplay]")) { clearInterval(timer); pick(0); timer = setInterval(function () { pick(cur ? 0 : 1); }, 3200); setTimeout(function () { pick(1); }, 900); }
+    });
+    pick(0);
+  };
+
+  /* gift: tokens flow along spokes, inward (received) or outward (given) */
+  RENDER.gift = function (s) {
+    return '<div class="giftbox"><div class="chips">' + s.states.map(function (st, i) { return '<button class="chip" type="button" data-gs="' + i + '">' + H(st.name) + "</button>"; }).join("") + '</div><div class="gift-grid"><div class="gift-fig" data-fig></div><div data-out></div></div></div>';
+  };
+  WIRE.gift = function (el, s) {
+    function svg(st, i) {
+      var n = s.people.length, cx = 300, cy = 200, r = 160, out = '<svg viewBox="0 0 600 400">';
+      s.people.forEach(function (p, k) {
+        var a = -Math.PI / 2 + k * 2 * Math.PI / n, x = cx + r * Math.cos(a), y = cy + r * 0.92 * Math.sin(a);
+        var d = i ? "M" + cx + " " + cy + " L" + x + " " + y : "M" + x + " " + y + " L" + cx + " " + cy;
+        out += '<path class="spoke" d="' + d + '"/>';
+        for (var j = 0; j < 2; j++) out += '<circle r="6" class="tok"><animateMotion dur="2.6s" begin="' + (k * 0.25 + j * 1.3) + 's" repeatCount="indefinite" path="' + d + '"/></circle>';
+        var lab = i ? T(s.people[k]) : T(s.tribute);
+        out += '<g class="gnode"><circle cx="' + x + '" cy="' + y + '" r="40"/>' + wrapSvg(lab, x, y, 12, 11.5) + "</g>";
+      });
+      out += '<g class="gcenter"><circle cx="' + cx + '" cy="' + cy + '" r="58"/>' + wrapSvg(T(s.center), cx, cy, 12, 14) + "</g></svg>";
+      return out;
+    }
+    function pick(i) {
+      $$("[data-gs]", el).forEach(function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-gs") === i)); });
+      var st = s.states[i];
+      $("[data-fig]", el).innerHTML = svg(st, i);
+      $("[data-fig]", el).className = "gift-fig " + (i ? "give" : "take");
+      $("[data-out]", el).innerHTML = '<div class="panel hi detail"><span class="label">' + H(st.tag) + "</span>" + (st.quote ? '<p class="gq">' + H(st.quote) + "</p>" : "") + refEl(st.r) + paras(L(st.p)) + "</div>";
+    }
+    el.addEventListener("click", function (e) { var b = e.target.closest("[data-gs]"); if (b) pick(+b.getAttribute("data-gs")); });
+    pick(0); setTimeout(function () { if (document.body.contains(el)) pick(1); }, 3500);
+  };
+
+  /* build: layers rise from the cornerstone up */
+  RENDER.build = function (s) {
+    var k = 0;
+    return '<div class="build"><div class="row"><button class="btn ghost" type="button" data-rebuild>⟳ ' + U("rebuild") + '</button></div><div class="build-grid"><div class="house">' + s.rows.map(function (row, ri) {
+      return '<div class="brow" style="--d:' + ri + '"><span class="blabel">' + H(row.label) + '</span><div class="bblocks">' + row.blocks.map(function (b) { return '<button type="button" class="brick ' + (b.kind || "") + '" data-bk="' + (k++) + '">' + (b.tag ? '<span class="ord">' + H(b.tag) + "</span>" : "") + H(b.h) + "</button>"; }).join("") + "</div></div>";
+    }).join("") + '</div><div data-out></div></div></div>';
+  };
+  WIRE.build = function (el, s) {
+    var flat = []; s.rows.forEach(function (r) { r.blocks.forEach(function (b) { flat.push(b); }); });
+    function pick(i) { $$(".brick", el).forEach(function (b) { b.classList.toggle("on", +b.getAttribute("data-bk") === i); }); var b = flat[i]; $("[data-out]", el).innerHTML = '<div class="panel hi detail">' + (b.tag ? '<span class="label">' + H(b.tag) + "</span>" : "") + "<h3>" + H(b.h) + "</h3>" + refEl(b.r) + paras(L(b.p)) + "</div>"; }
+    el.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-bk]"); if (b) pick(+b.getAttribute("data-bk"));
+      if (e.target.closest("[data-rebuild]")) { var h = $(".house", el); h.classList.remove("go"); void h.offsetWidth; h.classList.add("go"); }
+    });
+    $(".house", el).classList.add("go"); pick(s.start || 0);
+  };
+
+  /* descent: a staircase going down to the cross */
+  RENDER.descent = function (s) {
+    return '<div class="descent"><div class="stairs">' + s.items.map(function (it, i) { return '<button type="button" class="dstep" data-d="' + i + '" style="--i:' + i + '"><span class="ref">' + esc(R(it.r)) + "</span><b>" + H(it.h) + "</b></button>"; }).join("") + '<button type="button" class="dstep dcross" data-d="' + s.items.length + '" style="--i:' + s.items.length + '"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4v32M10 14h20" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><b>' + H(s.end.h) + '</b></button></div><div><div class="row"><button class="btn ghost" type="button" data-dplay>▼ ' + U("playAnim") + '</button></div><div data-out></div></div></div>';
+  };
+  WIRE.descent = function (el, s) {
+    var all = s.items.concat([s.end]), timer = null, cur = 0;
+    function pick(i) {
+      cur = i;
+      $$(".dstep", el).forEach(function (b) { var k = +b.getAttribute("data-d"); b.classList.toggle("on", k === i); b.classList.toggle("past", k < i); });
+      var it = all[i];
+      $("[data-out]", el).innerHTML = '<div class="panel hi detail' + (i === all.length - 1 ? " glow" : "") + '"><h3>' + H(it.h) + "</h3>" + refEl(it.r) + paras(L(it.p)) + "</div>";
+    }
+    el.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-d]"); if (b) { clearInterval(timer); pick(+b.getAttribute("data-d")); }
+      if (e.target.closest("[data-dplay]")) { clearInterval(timer); pick(0); timer = setInterval(function () { if (cur >= all.length - 1) clearInterval(timer); else pick(cur + 1); }, 2000); }
+    });
     pick(0);
   };
 

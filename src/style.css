@@ -399,3 +399,68 @@ html { transition: background-color .3s; }
 .modes button { border: 0; background: transparent; border-radius: 999px; padding: 6px 4px; cursor: pointer; font-size: 13px; color: var(--muted); }
 .modes button[aria-pressed="true"] { background: var(--gold); color: var(--bg); }
 
+
+/* ---------- morph (ladder ↔ body) ---------- */
+.morph { display: grid; gap: 14px; }
+.morph-grid, .gift-grid, .build-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: center; }
+.morph-fig svg, .gift-fig svg { width: 100%; height: auto; display: block; overflow: visible; }
+.morph-fig { padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2); }
+.mn { transition: transform 1.2s cubic-bezier(.6,.05,.25,1); }
+.mn rect { fill: var(--surface); stroke: var(--acc); stroke-width: 1.5; transition: fill .6s, opacity .6s, stroke .6s; }
+.mn text { fill: var(--ink); font-family: var(--body); font-weight: 700; }
+.mn.head rect { fill: var(--gold); stroke: var(--gold); }
+.mn.head text { fill: var(--bg); }
+.st-0 .mn.head { opacity: .35; }
+.st-0 .mn.head rect { stroke-dasharray: 4 4; fill: transparent; }
+.st-0 .mn.head text { fill: var(--muted); }
+.m-lad line { stroke: var(--rose); stroke-width: 3; opacity: .55; }
+.m-bod .ring { fill: var(--acc-soft); stroke: var(--acc); stroke-dasharray: 3 6; }
+.m-bod .lig { fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-dasharray: 600; stroke-dashoffset: 600; }
+.m-lad, .m-bod { transition: opacity .9s; }
+.st-0 .m-bod { opacity: 0; } .st-1 .m-lad { opacity: 0; }
+.st-1 .m-bod .lig { animation: draw 1.6s .5s ease forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+/* ---------- gift flow ---------- */
+.giftbox { display: grid; gap: 14px; }
+.gift-fig { padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2); }
+.gift-fig .spoke { stroke: var(--line); stroke-width: 2; stroke-dasharray: 4 6; }
+.gift-fig .tok { fill: var(--muted); }
+.gift-fig.give .tok { fill: var(--gold); filter: drop-shadow(0 0 4px var(--gold)); }
+.gnode circle { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+.give .gnode circle { stroke: var(--acc); fill: var(--acc-soft); }
+.gnode text { fill: var(--ink); font-family: var(--body); font-weight: 600; }
+.gcenter circle { fill: var(--surface); stroke: var(--muted); stroke-width: 2; }
+.give .gcenter circle { fill: var(--gold); stroke: var(--gold); animation: pulse 2.6s ease-in-out infinite; transform-origin: 300px 200px; }
+.gcenter text { fill: var(--ink); font-family: var(--display); font-weight: 700; }
+.give .gcenter text { fill: var(--bg); }
+@keyframes pulse { 50% { transform: scale(1.06); } }
+.gq { font-family: var(--display); font-size: 20px; line-height: 1.4; }
+/* ---------- foundation build ---------- */
+.build { display: grid; gap: 12px; }
+.house { display: flex; flex-direction: column-reverse; gap: 6px; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(transparent 70%, var(--acc-soft)); }
+.brow { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px; align-items: center; }
+.house.go .brow { animation: rise-in .7s cubic-bezier(.3,.7,.2,1) both; animation-delay: calc(var(--d) * .45s); }
+@keyframes rise-in { from { transform: translateY(40px); opacity: 0; } }
+.blabel { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-align: right; line-height: 1.3; }
+.bblocks { display: flex; flex-wrap: wrap; gap: 6px; }
+.brick { flex: 1 1 110px; display: grid; gap: 2px; text-align: left; padding: 10px 12px; border-radius: 6px; border: 1.5px solid var(--line); background: var(--surface); cursor: pointer; font-size: 14px; font-weight: 700; line-height: 1.3; transition: border-color .2s, transform .2s, box-shadow .2s; }
+.brick:hover, .brick.on { border-color: var(--acc); transform: translateY(-2px); box-shadow: 0 0 0 3px var(--acc-soft); }
+.brick .ord { font-family: var(--mono); font-size: 10px; font-weight: 400; color: var(--acc); letter-spacing: .08em; text-transform: uppercase; }
+.brick.corner { background: var(--gold); color: var(--bg); border-color: var(--gold); flex: 0 1 220px; }
+.brick.corner .ord { color: var(--bg); }
+.brick.found { background: color-mix(in srgb, var(--acc) 22%, var(--surface)); }
+.brick.func { border-style: dashed; font-weight: 600; }
+.brick.roof { background: var(--acc-soft); border-color: var(--acc); text-align: center; }
+/* ---------- cruciform descent ---------- */
+.descent { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.stairs { display: grid; gap: 6px; }
+.dstep { display: grid; gap: 2px; text-align: left; margin-left: calc(var(--i) * 7%); width: calc(100% - var(--i) * 7%); padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; opacity: .55; transition: opacity .4s, border-color .4s, transform .4s, background .4s; }
+.dstep b { font-size: 15px; line-height: 1.35; }
+.dstep.past { opacity: .85; }
+.dstep.on { opacity: 1; border-color: var(--acc); background: var(--acc-soft); transform: translateX(6px); }
+.dcross { display: flex; align-items: center; gap: 10px; color: var(--gold); }
+.dcross svg { width: 30px; height: 30px; flex: none; }
+.dcross.on { background: color-mix(in srgb, var(--gold) 18%, var(--surface)); border-color: var(--gold); box-shadow: 0 0 30px color-mix(in srgb, var(--gold) 35%, transparent); }
+.panel.glow { border-color: var(--gold); box-shadow: 0 0 40px color-mix(in srgb, var(--gold) 25%, transparent); }
+@media (max-width: 760px) { .morph-grid, .gift-grid, .build-grid, .descent { grid-template-columns: minmax(0, 1fr); } .brow { grid-template-columns: minmax(0, 1fr); } .blabel { text-align: left; } }
+html[lang="ta"] .brick { overflow-wrap: normal; word-break: keep-all; flex-basis: 140px; }

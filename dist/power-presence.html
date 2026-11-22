@@ -407,6 +407,71 @@ html { transition: background-color .3s; }
 .modes button[aria-pressed="true"] { background: var(--gold); color: var(--bg); }
 
 
+/* ---------- morph (ladder ↔ body) ---------- */
+.morph { display: grid; gap: 14px; }
+.morph-grid, .gift-grid, .build-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: center; }
+.morph-fig svg, .gift-fig svg { width: 100%; height: auto; display: block; overflow: visible; }
+.morph-fig { padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2); }
+.mn { transition: transform 1.2s cubic-bezier(.6,.05,.25,1); }
+.mn rect { fill: var(--surface); stroke: var(--acc); stroke-width: 1.5; transition: fill .6s, opacity .6s, stroke .6s; }
+.mn text { fill: var(--ink); font-family: var(--body); font-weight: 700; }
+.mn.head rect { fill: var(--gold); stroke: var(--gold); }
+.mn.head text { fill: var(--bg); }
+.st-0 .mn.head { opacity: .35; }
+.st-0 .mn.head rect { stroke-dasharray: 4 4; fill: transparent; }
+.st-0 .mn.head text { fill: var(--muted); }
+.m-lad line { stroke: var(--rose); stroke-width: 3; opacity: .55; }
+.m-bod .ring { fill: var(--acc-soft); stroke: var(--acc); stroke-dasharray: 3 6; }
+.m-bod .lig { fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-dasharray: 600; stroke-dashoffset: 600; }
+.m-lad, .m-bod { transition: opacity .9s; }
+.st-0 .m-bod { opacity: 0; } .st-1 .m-lad { opacity: 0; }
+.st-1 .m-bod .lig { animation: draw 1.6s .5s ease forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+/* ---------- gift flow ---------- */
+.giftbox { display: grid; gap: 14px; }
+.gift-fig { padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2); }
+.gift-fig .spoke { stroke: var(--line); stroke-width: 2; stroke-dasharray: 4 6; }
+.gift-fig .tok { fill: var(--muted); }
+.gift-fig.give .tok { fill: var(--gold); filter: drop-shadow(0 0 4px var(--gold)); }
+.gnode circle { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+.give .gnode circle { stroke: var(--acc); fill: var(--acc-soft); }
+.gnode text { fill: var(--ink); font-family: var(--body); font-weight: 600; }
+.gcenter circle { fill: var(--surface); stroke: var(--muted); stroke-width: 2; }
+.give .gcenter circle { fill: var(--gold); stroke: var(--gold); animation: pulse 2.6s ease-in-out infinite; transform-origin: 300px 200px; }
+.gcenter text { fill: var(--ink); font-family: var(--display); font-weight: 700; }
+.give .gcenter text { fill: var(--bg); }
+@keyframes pulse { 50% { transform: scale(1.06); } }
+.gq { font-family: var(--display); font-size: 20px; line-height: 1.4; }
+/* ---------- foundation build ---------- */
+.build { display: grid; gap: 12px; }
+.house { display: flex; flex-direction: column-reverse; gap: 6px; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(transparent 70%, var(--acc-soft)); }
+.brow { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px; align-items: center; }
+.house.go .brow { animation: rise-in .7s cubic-bezier(.3,.7,.2,1) both; animation-delay: calc(var(--d) * .45s); }
+@keyframes rise-in { from { transform: translateY(40px); opacity: 0; } }
+.blabel { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-align: right; line-height: 1.3; }
+.bblocks { display: flex; flex-wrap: wrap; gap: 6px; }
+.brick { flex: 1 1 110px; display: grid; gap: 2px; text-align: left; padding: 10px 12px; border-radius: 6px; border: 1.5px solid var(--line); background: var(--surface); cursor: pointer; font-size: 14px; font-weight: 700; line-height: 1.3; transition: border-color .2s, transform .2s, box-shadow .2s; }
+.brick:hover, .brick.on { border-color: var(--acc); transform: translateY(-2px); box-shadow: 0 0 0 3px var(--acc-soft); }
+.brick .ord { font-family: var(--mono); font-size: 10px; font-weight: 400; color: var(--acc); letter-spacing: .08em; text-transform: uppercase; }
+.brick.corner { background: var(--gold); color: var(--bg); border-color: var(--gold); flex: 0 1 220px; }
+.brick.corner .ord { color: var(--bg); }
+.brick.found { background: color-mix(in srgb, var(--acc) 22%, var(--surface)); }
+.brick.func { border-style: dashed; font-weight: 600; }
+.brick.roof { background: var(--acc-soft); border-color: var(--acc); text-align: center; }
+/* ---------- cruciform descent ---------- */
+.descent { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.stairs { display: grid; gap: 6px; }
+.dstep { display: grid; gap: 2px; text-align: left; margin-left: calc(var(--i) * 7%); width: calc(100% - var(--i) * 7%); padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; opacity: .55; transition: opacity .4s, border-color .4s, transform .4s, background .4s; }
+.dstep b { font-size: 15px; line-height: 1.35; }
+.dstep.past { opacity: .85; }
+.dstep.on { opacity: 1; border-color: var(--acc); background: var(--acc-soft); transform: translateX(6px); }
+.dcross { display: flex; align-items: center; gap: 10px; color: var(--gold); }
+.dcross svg { width: 30px; height: 30px; flex: none; }
+.dcross.on { background: color-mix(in srgb, var(--gold) 18%, var(--surface)); border-color: var(--gold); box-shadow: 0 0 30px color-mix(in srgb, var(--gold) 35%, transparent); }
+.panel.glow { border-color: var(--gold); box-shadow: 0 0 40px color-mix(in srgb, var(--gold) 25%, transparent); }
+@media (max-width: 760px) { .morph-grid, .gift-grid, .build-grid, .descent { grid-template-columns: minmax(0, 1fr); } .brow { grid-template-columns: minmax(0, 1fr); } .blabel { text-align: left; } }
+html[lang="ta"] .brick { overflow-wrap: normal; word-break: keep-all; flex-basis: 140px; }
+
 </style>
 <header class="top">
   <a class="brand" href="#home" aria-label="Power and Presence home">
@@ -475,6 +540,8 @@ window.PP = { studies: [], home: [], ui: {
   mapLabel: ["Map of the four studies around union with Christ", "கிறிஸ்துவோடுள்ள ஐக்கியத்தைச் சுற்றிய நான்கு படிப்புகளின் வரைபடம்"],
   foot1: ["This atlas presents Scripture, church history and several traditions side by side so you can weigh them. It is a study aid, not medical, psychological or legal advice. Where body or mind are hurting, prayer and good medical and counselling care belong together.", "இந்த வரைபடம் வேதவாக்கியம், திருச்சபை வரலாறு, பல பாரம்பரியங்களை அருகருகே வைக்கிறது, நீங்கள் சீர்தூக்கிப் பார்க்க. இது படிப்பு உதவி மட்டுமே; மருத்துவ, உளவியல் அல்லது சட்ட ஆலோசனை அல்ல. உடலோ மனமோ வேதனைப்படும்போது ஜெபமும் நல்ல மருத்துவ, ஆலோசனை உதவியும் இணைந்தே செல்ல வேண்டும்."],
   foot2: ["Key sources: the Bible; Augustine, *City of God* 22.8; Paul Hiebert, \"The Flaw of the Excluded Middle\" (Missiology, 1982); Pew Research Center, *Tolerance and Tension* (2010); Derek Prince, *Blessing or Curse*; Neil Anderson, *The Bondage Breaker*; Charles Kraft, *Confronting Powerless Christianity*; the Prophetic Standards statement (2021).", "முக்கிய ஆதாரங்கள்: வேதாகமம்; அகஸ்டின், *தேவனுடைய நகரம்* 22.8; பால் ஹீபர்ட், \"விலக்கப்பட்ட நடுப்பகுதியின் குறைபாடு\" (Missiology, 1982); பியூ ஆய்வு மையம், *Tolerance and Tension* (2010); டெரெக் பிரின்ஸ், *ஆசீர்வாதமா சாபமா*; நீல் ஆண்டர்சன், *The Bondage Breaker*; சார்லஸ் கிராஃப்ட், *Confronting Powerless Christianity*; தீர்க்கதரிசனத் தரநிலைகள் அறிக்கை (2021)."],
+  playAnim: ["Play", "இயக்கு"], rebuild: ["Build it again", "மீண்டும் கட்டு"],
+  k_morph: ["transformation", "உருமாற்றம்"], k_gift: ["animation", "அசைவூட்டம்"], k_build: ["foundation", "அஸ்திவாரம்"], k_descent: ["descent", "இறக்கம்"],
   k_prose: ["read", "வாசிப்பு"], k_cards: ["explore", "ஆராய்க"], k_map: ["visual map", "காட்சி வரைபடம்"], k_cycle: ["cycle", "சுழற்சி"], k_flow: ["flowchart", "ஓட்ட வரைபடம்"], k_decide: ["decision tree", "முடிவு மரம்"], k_timeline: ["timeline", "காலவரிசை"], k_lens: ["perspectives", "கண்ணோட்டங்கள்"], k_spectrum: ["spectrum", "வரம்பு"], k_flip: ["flip cards", "திருப்பு அட்டைகள்"], k_steps: ["step by step", "படிப்படியாக"], k_table: ["comparison", "ஒப்பீடு"], k_matrix: ["matrix", "அணி"], k_check: ["self-check", "சுய ஆய்வு"], k_scale: ["balance", "தராசு"], k_pyramid: ["levels", "நிலைகள்"], k_wheel: ["word wheel", "சொல் சக்கரம்"], k_builder: ["builder", "உருவாக்கி"], k_quiz: ["quiz", "வினாடி வினா"], k_vs: ["contrast", "வேறுபாடு"]
 } };
 
@@ -759,6 +826,200 @@ PP.studies.push({
       ] }
   ]
 });
+
+/* The Apostolic Gift and the Ordering of the Body: inserted into Study 2 before its quiz. */
+(function () {
+  var st = PP.studies.filter(function (s) { return s.id === "prophetic"; })[0];
+  st.title = ["The Prophetic, the Apostolic & the Authority of Sons", "தீர்க்கதரிசனம், அப்போஸ்தலத்துவம் & புத்திரரின் அதிகாரம்"];
+  st.short = ["Prophetic, Apostolic & Sonship", "தீர்க்கதரிசனம், அப்போஸ்தலம் & புத்திரத்துவம்"];
+
+  var A = [
+    { id: "apos-thesis", type: "prose", title: ["The Apostolic Gift and the Ordering of the Body", "அப்போஸ்தல வரமும் சரீரத்தின் ஒழுங்கும்"], short: ["Apostolic: thesis", "அப்போஸ்தலம்: ஆய்வுரை"],
+      lead: ["Part I · The problem and the thesis", "பகுதி I · பிரச்சனையும் ஆய்வுரையும்"],
+      paras: [
+        ["Over the last fifty years, parts of the Pentecostal and charismatic tradition have recovered apostolic ministry, from the \"New Apostolic Reformation\" described by C. Peter Wagner to the apostolic networks of British neo-charismatic Christianity. This recovery has a legitimate theological basis. The New Testament never affirms a Church without apostolic ministry, and the cessationist assumption that the apostolic charism ended with the Twelve has never fully accounted for Paul's wider use of *apostolos* (Rom 16:7; 1 Thess 2:6–7; Acts 14:14).", "கடந்த ஐம்பது ஆண்டுகளில், பெந்தெகொஸ்தே, கரிஸ்மாட்டிக் பாரம்பரியத்தின் சில பகுதிகள் அப்போஸ்தல ஊழியத்தை மீட்டெடுத்துள்ளன; சி. பீட்டர் வாக்னர் விவரித்த \"புதிய அப்போஸ்தலிக்கச் சீர்திருத்தம்\" முதல் பிரிட்டனின் புதிய கரிஸ்மாட்டிக் கிறிஸ்தவத்தின் அப்போஸ்தல வலையமைப்புகள் வரை. இந்த மீட்டெடுப்புக்கு நியாயமான இறையியல் அடிப்படை உண்டு. அப்போஸ்தல ஊழியமில்லாத சபையைப் புதிய ஏற்பாடு ஒருபோதும் ஆதரிக்கவில்லை; அப்போஸ்தல வரம் பன்னிருவரோடு முடிந்தது என்ற நிறுத்தக் கோட்பாட்டு ஊகம், *அப்போஸ்தொலோஸ்* என்ற சொல்லைப் பவுல் பரந்த அளவில் பயன்படுத்தியதை முழுமையாக விளக்கியதில்லை (ரோமர் 16:7; 1 தெசலோனிக்கேயர் 2:6–7; அப்போஸ்தலர் 14:14)."],
+        ["The recovery has also brought a distortion. In much current practice the apostle is no longer treated as one gift among the gifts. The apostle has become the summit of a ladder of spiritual status, the \"top\" of a governmental structure, and the person whose title carries an authority the other ministries only share by derivation.", "இந்த மீட்டெடுப்பு ஒரு திரிபையும் கொண்டுவந்தது. இன்றைய பல நடைமுறைகளில் அப்போஸ்தலர் வரங்களில் ஒரு வரமாக நடத்தப்படுவதில்லை. ஆவிக்குரிய அந்தஸ்தின் ஏணியின் உச்சியாக, ஓர் ஆட்சி அமைப்பின் \"மேல்நிலையாக\", மற்ற ஊழியங்கள் அவரிடமிருந்து மட்டுமே பங்குபெறும் அதிகாரத்தைப் பட்டம் சுமக்கும் நபராக அப்போஸ்தலர் ஆகிவிட்டார்."],
+        ["**The thesis:** the gift of apostleship is a charism given *to the body*. Apostolic authority is real, but that authority is **derived, functional and cruciform**. To treat it as a rank of personal standing is a category error, with consequences in Christology, pneumatology and ecclesiology. Apostleship is a privilege in the strict sense: a trust given by grace, not earned.", "**ஆய்வுரை:** அப்போஸ்தலத்துவ வரம் *சரீரத்துக்குக்* கொடுக்கப்பட்ட கிருபை வரம். அப்போஸ்தல அதிகாரம் உண்மையானது; ஆனால் அந்த அதிகாரம் **பெறப்பட்டது, செயல்பாட்டுக்குரியது, சிலுவை வடிவுடையது**. அதைத் தனிப்பட்ட அந்தஸ்தின் பதவியாக நடத்துவது வகைப்பிழை; அது கிறிஸ்தியல், ஆவியியல், சபையியல் ஆகியவற்றில் விளைவுகளை உண்டாக்குகிறது. அப்போஸ்தலத்துவம் கண்டிப்பான அர்த்தத்தில் ஒரு சிலாக்கியம்: சம்பாதிக்கப்படாத, கிருபையால் கொடுக்கப்பட்ட பொறுப்பு."]
+      ],
+      verses: [
+        { t: ["To each one of us grace was given according to the measure of Christ's gift.", "கிறிஸ்துவினுடைய ஈவின் அளவுக்குத்தக்கதாக நம்மில் ஒவ்வொருவனுக்கும் கிருபை அளிக்கப்பட்டிருக்கிறது."], r: "Eph 4:7" },
+        { t: ["The one and the same Spirit works all these things, distributing to each one individually as He wills.", "இவைகளையெல்லாம் அந்த ஒரே ஆவியானவர் நடப்பித்து, தமது சித்தத்தின்படியே அவனவனுக்குப் பகிர்ந்து கொடுக்கிறார்."], r: "1 Cor 12:11" },
+        { t: ["Through Him we have received grace and apostleship.", "அவர் மூலமாய் நாங்கள் கிருபையையும் அப்போஸ்தல ஊழியத்தையும் பெற்றோம்."], r: "Rom 1:5" }
+      ] },
+
+    { id: "apos-ladder", type: "morph", title: ["Ladder or body? Watch the structure change", "ஏணியா சரீரமா? அமைப்பு மாறுவதைப் பாருங்கள்"], short: ["Ladder or body", "ஏணியா சரீரமா"],
+      lead: ["The same five ministries, arranged two ways. Press play and watch them move from a ladder of status into a body joined to Christ the Head.", "அதே ஐந்து ஊழியங்கள், இரண்டு விதமாக அமைக்கப்பட்டுள்ளன. இயக்கி, அவை அந்தஸ்தின் ஏணியிலிருந்து தலையாகிய கிறிஸ்துவோடு இணைந்த சரீரமாக நகர்வதைப் பாருங்கள்."],
+      rails: [215, 385],
+      nodes: [
+        { h: ["Christ, the Head", "கிறிஸ்து, தலை"], head: true, w: 150, a: [520, 120], b: [300, 50] },
+        { h: ["Apostles", "அப்போஸ்தலர்"], a: [300, 50], b: [110, 200] },
+        { h: ["Prophets", "தீர்க்கதரிசிகள்"], a: [300, 125], b: [490, 200] },
+        { h: ["Evangelists", "சுவிசேஷகர்கள்"], a: [300, 200], b: [95, 330] },
+        { h: ["Pastors", "மேய்ப்பர்கள்"], a: [300, 275], b: [505, 330] },
+        { h: ["Teachers", "போதகர்கள்"], a: [300, 350], b: [210, 405] },
+        { h: ["Every part", "ஒவ்வொரு உறுப்பும்"], a: [300, 420], b: [390, 405] }
+      ],
+      states: [
+        { tag: ["The distortion", "திரிபு"], name: ["A ladder of status", "அந்தஸ்தின் ஏணி"], r: "Matt 20:25–28; 3 John 9", p: [["The apostle sits at the summit, the other ministries share authority \"by derivation\", ordinary members sit at the bottom, and Christ's headship is pushed to the side. Titles like \"head of the network\" or \"covering over churches\" take, at least rhetorically, a predicate Ephesians gives only to Christ.", "அப்போஸ்தலர் உச்சியில் அமர்கிறார், மற்ற ஊழியங்கள் அவரிடமிருந்து \"பெற்று\" அதிகாரத்தில் பங்குபெறுகின்றன, சாதாரண உறுப்பினர்கள் அடியில் இருக்கிறார்கள், கிறிஸ்துவின் தலைமை ஓரமாகத் தள்ளப்படுகிறது. \"வலையமைப்பின் தலை\" அல்லது \"சபைகளின் மேல் மூடுதல்\" போன்ற பட்டங்கள், எபேசியர் கிறிஸ்துவுக்கு மட்டுமே கொடுக்கும் பண்பைக், குறைந்தது பேச்சளவிலாவது, எடுத்துக்கொள்கின்றன."], ["Jesus: \"It shall not be so among you.\"", "இயேசு: \"உங்களுக்குள்ளே அப்படி இருக்கலாகாது.\""]] },
+        { tag: ["Ephesians 4:15–16", "எபேசியர் 4:15–16"], name: ["A body under one Head", "ஒரே தலையின் கீழ் ஒரு சரீரம்"], r: "Eph 4:15–16; Col 2:19", p: [["We \"grow up in all things into Him who is the head, Christ, from whom the whole body, joined and held together by every supporting ligament, makes bodily growth according to the working of each single part.\" Headship belongs to Christ alone.", "நாம் \"தலையாகிய கிறிஸ்துவுக்குள் எல்லாவற்றிலேயும் வளருகிறவர்களாயிருக்க வேண்டும்; அவராலே சரீரம் முழுவதும், உதவியாயிருக்கிற சகல கணுக்களினாலும் இசைவாய்க் கூட்டி இணைக்கப்பட்டு, ஒவ்வொரு அவயவமும் தன் தன் அளவுக்குத்தக்கதாய்க் கிரியைசெய்கிறபடியே, சரீரம் வளர்ச்சியடைகிறது.\" தலைமை கிறிஸ்துவுக்கு மட்டுமே உரியது."], ["The ministries serve the whole body's growth as ligaments, not rungs. They do not rival His headship.", "ஊழியங்கள் படிகளாக அல்ல, கணுக்களாக முழுச் சரீரத்தின் வளர்ச்சிக்குச் சேவை செய்கின்றன. அவை அவருடைய தலைமைக்குப் போட்டியாவதில்லை."]] }
+      ] },
+
+    { id: "apos-ps68", type: "gift", title: ["Psalm 68:18 turned around: the Victor gives", "சங்கீதம் 68:18 திருப்பப்படுகிறது: வெற்றியாளர் கொடுக்கிறார்"], short: ["Received → gave", "பெற்றார் → கொடுத்தார்"],
+      lead: ["Watch the direction of the gifts. Paul's adaptation of the psalm reverses the flow.", "வரங்களின் திசையைப் பாருங்கள். சங்கீதத்தைப் பவுல் தழுவிய விதம் ஓட்டத்தையே திருப்புகிறது."],
+      center: ["The ascended Christ", "எழுந்தருளிய கிறிஸ்து"],
+      tribute: ["tribute", "கப்பம்"],
+      people: [["apostles", "அப்போஸ்தலர்"], ["prophets", "தீர்க்கதரிசிகள்"], ["evangelists", "சுவிசேஷகர்கள்"], ["pastors", "மேய்ப்பர்கள்"], ["teachers", "போதகர்கள்"], ["grace to each one", "ஒவ்வொருவருக்கும் கிருபை"]],
+      states: [
+        { name: ["Psalm 68:18: received", "சங்கீதம் 68:18: பெற்றுக்கொண்டார்"], tag: ["Hebrew & Septuagint", "எபிரெயம் & செப்துவஜிந்த்"], quote: ["\"You have ascended on high... You have *received* gifts among men.\"", "\"நீர் உன்னதத்திற்கு ஏறி... மனுஷருக்குள்ளே... வரங்களைப் *பெற்றீர்*.\""], r: "Ps 68:18", p: ["In the psalm the victorious king receives tribute from the conquered. Everything flows toward the conqueror.", "சங்கீதத்தில் வெற்றிபெற்ற ராஜா தோற்கடிக்கப்பட்டவர்களிடமிருந்து கப்பம் பெறுகிறார். எல்லாம் வெற்றியாளரை நோக்கிப் பாய்கிறது."] },
+        { name: ["Ephesians 4:8: gave", "எபேசியர் 4:8: கொடுத்தார்"], tag: ["Paul's reading", "பவுலின் வாசிப்பு"], quote: ["\"When He ascended on high, He led captivity captive, and *gave* gifts to men.\"", "\"அவர் உன்னதத்திற்கு ஏறி, சிறைப்பட்டவர்களைச் சிறையாக்கி, மனுஷருக்கு வரங்களைக் *கொடுத்தார்*.\""], r: "Eph 4:8, 11", p: [["Following an interpretive tradition also attested in the Targum, Paul turns the conqueror receiving tribute into a conqueror distributing the spoils of His victory. The ministries of verse 11 are therefore, quite literally, Christ's gifts: trophies of His triumph given to His people.", "தர்கும் நூலிலும் காணப்படும் ஒரு விளக்க மரபைப் பின்பற்றி, கப்பம் பெறும் வெற்றியாளரைத் தம் வெற்றியின் கொள்ளைப்பொருளைப் பகிர்ந்தளிக்கும் வெற்றியாளராகப் பவுல் மாற்றுகிறார். ஆகவே 11-ஆம் வசனத்தின் ஊழியங்கள் உண்மையில் கிறிஸ்துவின் வரங்கள்: அவருடைய ஜெயத்தின் பரிசுகள், அவர் மக்களுக்குக் கொடுக்கப்பட்டவை."], ["They belong to the Giver and are held on behalf of the recipients. The person who exercises one does not own it.", "அவை கொடுப்பவருக்கு உரியவை, பெறுபவர்களின் சார்பாக வைக்கப்படுகின்றன. அதைச் செயல்படுத்துபவர் அதற்கு உரிமையாளர் அல்ல."]] }
+      ] },
+
+    { id: "apos-eph4", type: "flow", title: ["Grace before office: reading Ephesians 4:7–16", "பதவிக்கு முன் கிருபை: எபேசியர் 4:7–16 வாசிப்பு"], short: ["Grace before office", "பதவிக்கு முன் கிருபை"],
+      lead: ["Part II · Follow the logic of the passage from top to bottom. Tap any box to open it.", "பகுதி II · வேதப்பகுதியின் தர்க்கத்தை மேலிருந்து கீழாகப் பின்பற்றுங்கள். எந்தப் பெட்டியையும் தொட்டுத் திறங்கள்."],
+      steps: [
+        { h: ["Grace to each one", "ஒவ்வொருவருக்கும் கிருபை"], left: "4:7", p: ["*Hē charis* given according to the measure of *tēs dōreas*, the gift of Christ.", "கிறிஸ்துவின் ஈவின் (*டேஸ் டோரியாஸ்*) அளவுக்குத்தக்கதாகக் கொடுக்கப்பட்ட கிருபை (*ஹே காரிஸ்*)."], x: ["The gift is distributed before any ministry is named, and it is given to each. Whatever Paul says about the fivefold category, he says within this prior and universal distribution of grace.", "எந்த ஊழியமும் பெயரிடப்படுவதற்கு முன்பே வரம் பகிர்ந்தளிக்கப்படுகிறது, அது ஒவ்வொருவருக்கும் கொடுக்கப்படுகிறது. ஐந்து வகை ஊழியம் பற்றிப் பவுல் சொல்வதெல்லாம் இந்த முந்தைய, பொதுவான கிருபைப் பகிர்வுக்குள்ளேயே சொல்லப்படுகிறது."], r: "Eph 4:7" },
+        { h: ["The ascended Christ gives", "எழுந்தருளிய கிறிஸ்து கொடுக்கிறார்"], left: "4:8–10", p: ["Psalm 68 reversed: the Victor distributes the spoils.", "திருப்பப்பட்ட சங்கீதம் 68: வெற்றியாளர் கொள்ளைப்பொருளைப் பகிர்கிறார்."], r: "Ps 68:18" },
+        { h: ["\"He gave (edōken) some as apostles...\"", "\"அவர் சிலரை அப்போஸ்தலராகக் கொடுத்தார் (எடோக்கென்)...\""], left: "4:11", p: ["The ministers are what is given. The Church is the beneficiary.", "ஊழியர்களே கொடுக்கப்படுபவர்கள். சபையே பயனாளி."] },
+        { kind: "q", h: ["Who does \"the work of ministry\"?", "\"ஊழியத்தின் வேலையை\" செய்வது யார்?"], left: "4:12", p: ["Scholars debate whether the three phrases are coordinate (ministers do the work) or the first is subordinate to the second (ministers equip the saints, who do the work).", "மூன்று சொற்றொடர்களும் சமநிலையானவையா (ஊழியர்களே வேலை செய்கிறார்கள்), அல்லது முதலாவது இரண்டாவதற்குக் கீழ்ப்பட்டதா (ஊழியர்கள் பரிசுத்தவான்களைத் தகுதிப்படுத்துகிறார்கள், அவர்கள் வேலை செய்கிறார்கள்) என்று அறிஞர்கள் விவாதிக்கிறார்கள்."], side: { h: ["Either reading → same result", "எந்த வாசிப்பும் → ஒரே முடிவு"], p: ["The gifts are given to the Church and for its upbuilding (*eis oikodomēn tou sōmatos*). Neither reading makes them distinctions of personal worth.", "வரங்கள் சபைக்கும் அதன் பக்திவிருத்திக்குமே (*எய்ஸ் ஒய்கொடொமேன் டூ சோமாடொஸ்*) கொடுக்கப்படுகின்றன. எந்த வாசிப்பும் அவற்றைத் தனிப்பட்ட மதிப்பின் வேறுபாடுகளாக்குவதில்லை."] } },
+        { h: ["Unity and maturity in Christ", "கிறிஸ்துவில் ஒற்றுமையும் முதிர்ச்சியும்"], left: "4:13–14", p: ["The goal is the whole body grown up, \"to the measure of the stature of the fullness of Christ\".", "நோக்கம் முழுச் சரீரமும் \"கிறிஸ்துவினுடைய நிறைவான வளர்ச்சியின் அளவுக்கு\" வளர்வதே."] },
+        { kind: "end", h: ["Headship belongs to Christ alone", "தலைமை கிறிஸ்துவுக்கு மட்டுமே"], left: "4:15–16", p: ["Every part works; the ministries are ligaments, not rivals of the Head.", "ஒவ்வொரு உறுப்பும் செயல்படுகிறது; ஊழியங்கள் கணுக்கள், தலைக்குப் போட்டியாளர்கள் அல்ல."], side: { h: ["Warning sign", "எச்சரிக்கை அடையாளம்"], p: ["An apostle presented as the \"head\" of a network takes a title Ephesians gives only to Christ.", "ஒரு வலையமைப்பின் \"தலை\" என்று காட்டப்படும் அப்போஸ்தலர், எபேசியர் கிறிஸ்துவுக்கு மட்டுமே கொடுக்கும் பட்டத்தை எடுத்துக்கொள்கிறார்."] } }
+      ] },
+
+    { id: "apos-first", type: "build", title: ["\"First apostles\": a foundation, not a summit", "\"முதலாவது அப்போஸ்தலர்\": உச்சி அல்ல, அஸ்திவாரம்"], short: ["First apostles", "முதலாவது அப்போஸ்தலர்"],
+      lead: ["Part III · The strongest objection rests on 1 Corinthians 12:28: \"God has appointed in the church first apostles, second prophets, third teachers.\" The ordinals are real. But read them with Ephesians 2:20 and they describe the order of a building, not who has risen highest. Watch the house go up, then tap any stone.", "பகுதி III · வலிமையான ஆட்சேபனை 1 கொரிந்தியர் 12:28-ல் உள்ளது: \"தேவனானவர் சபையிலே முதலாவது அப்போஸ்தலரையும், இரண்டாவது தீர்க்கதரிசிகளையும், மூன்றாவது போதகர்களையும் ஏற்படுத்தினார்.\" வரிசை எண்கள் உண்மையானவை. ஆனால் எபேசியர் 2:20-உடன் வாசித்தால், யார் உயர்ந்தார் என்பதல்ல, ஒரு கட்டடத்தின் வரிசையையே அவை விவரிக்கின்றன. வீடு எழுவதைப் பார்த்து, எந்தக் கல்லையும் தொடுங்கள்."],
+      start: 1,
+      rows: [
+        { label: ["Cornerstone", "மூலைக்கல்"], blocks: [{ kind: "corner", tag: ["Eph 2:20", "எபேசியர் 2:20"], h: ["Christ Jesus", "இயேசு கிறிஸ்து"], r: "Eph 2:20; 1 Cor 3:11", p: ["\"Christ Jesus Himself being the chief cornerstone.\" \"No other foundation can anyone lay than that which is laid, which is Jesus Christ.\"", "\"இயேசுகிறிஸ்து தாமே மூலைக்கல்லாயிருக்கிறார்.\" \"போடப்பட்டிருக்கிற அஸ்திபாரமாகிய இயேசுகிறிஸ்துவையல்லாமல் வேறே அஸ்திபாரத்தைப் போட ஒருவனாலும் கூடாது.\""] }] },
+        { label: ["Laid first", "முதலில் போடப்பட்டது"], blocks: [
+          { kind: "found", tag: ["first", "முதலாவது"], h: ["Apostles", "அப்போஸ்தலர்"], r: "1 Cor 12:28; Eph 2:20", p: [["First in the order of foundation: the apostles plant and found communities (1 Cor 3:10, \"as a wise master builder I have laid the foundation\").", "அஸ்திவார வரிசையில் முதலாவது: அப்போஸ்தலர் சமூகங்களை நாட்டி நிறுவுகிறார்கள் (1 கொரிந்தியர் 3:10, \"ஞானமுள்ள சிற்பாசாரியைப்போல அஸ்திபாரம் போட்டேன்\")."], ["What is laid first is what everything else is built on. That is a claim about sequence, not standing.", "முதலில் போடப்பட்டதன் மேல்தான் மற்றவை எல்லாம் கட்டப்படுகின்றன. இது வரிசையைப் பற்றிய கூற்று, அந்தஸ்தைப் பற்றியதல்ல."]] },
+          { kind: "found", tag: ["second", "இரண்டாவது"], h: ["Prophets", "தீர்க்கதரிசிகள்"], r: "Eph 2:20; 3:5", p: ["Together with the apostles they belong to the foundation, the revelation on which the household of God is built.", "அப்போஸ்தலரோடு சேர்ந்து அவர்களும் அஸ்திவாரத்தின் பகுதி; தேவனுடைய வீட்டார் கட்டப்படும் வெளிப்பாடு."] }
+        ] },
+        { label: ["Built on it", "அதன் மேல் கட்டப்பட்டது"], blocks: [{ kind: "found", tag: ["third", "மூன்றாவது"], h: ["Teachers", "போதகர்கள்"], r: "1 Cor 12:28; Acts 13:1", p: ["Teaching builds up the community on the foundation once laid. Note: Paul ranks only these three, and all three are described as persons.", "போடப்பட்ட அஸ்திவாரத்தின் மேல் போதனை சமூகத்தைக் கட்டியெழுப்புகிறது. கவனியுங்கள்: பவுல் இந்த மூன்றை மட்டுமே வரிசைப்படுத்துகிறார், மூன்றும் நபர்களாக விவரிக்கப்படுகின்றன."] }] },
+        { label: ["\"Then\" (epeita)", "\"பின்பு\" (எப்பெய்ட்டா)"], blocks: [
+          { kind: "func", h: ["Deeds of power", "அற்புதங்கள்"], r: "1 Cor 12:28", p: ["After *epeita*, \"then\", the list stops naming persons and names impersonal functions. The change suggests the ranked ministries are ordered by their place in founding the community, not by the standing of those who hold them.", "*எப்பெய்ட்டா* (\"பின்பு\") என்பதற்குப் பின், பட்டியல் நபர்களைப் பெயரிடுவதை நிறுத்தி, நபரல்லாத செயல்பாடுகளைப் பெயரிடுகிறது. வரிசைப்படுத்தப்பட்ட ஊழியங்கள் வைத்திருப்பவர்களின் அந்தஸ்தால் அல்ல, சமூகத்தை நிறுவுவதில் அவற்றின் இடத்தால் ஒழுங்குபடுத்தப்படுகின்றன என்பதை இந்த மாற்றம் காட்டுகிறது."] },
+          { kind: "func", h: ["Gifts of healings", "குணமாக்கும் வரங்கள்"], r: "1 Cor 12:28", p: ["Functions given for the body's life, not titles.", "சரீரத்தின் வாழ்வுக்காகக் கொடுக்கப்பட்ட செயல்பாடுகள், பட்டங்கள் அல்ல."] },
+          { kind: "func", h: ["Helps", "உதவி செய்தல்"], r: "1 Cor 12:28", p: ["*Antilēmpseis*: acts of assistance. The \"weaker\" members are indispensable (12:22).", "*அன்டிலேம்ப்சேய்ஸ்*: உதவிச் செயல்கள். \"பலவீனமாய்க் காணப்படுகிற\" அவயவங்கள் அவசியமானவை (12:22)."] },
+          { kind: "func", h: ["Guidance", "நடத்துதல்"], r: "1 Cor 12:28", p: ["*Kybernēseis*: steering, like a pilot guiding a ship.", "*கூபர்னேசேய்ஸ்*: கப்பலை வழிநடத்தும் மாலுமி போல் திசைகாட்டுதல்."] },
+          { kind: "func", h: ["Kinds of tongues", "பலவித பாஷைகள்"], r: "1 Cor 12:28", p: ["Listed last, yet still a gift of the same Spirit (12:11).", "கடைசியாகப் பட்டியலிடப்பட்டது, ஆனாலும் அதே ஆவியின் வரம் (12:11)."] }
+        ] },
+        { label: ["The household grows", "வீட்டார் வளர்கிறார்கள்"], blocks: [{ kind: "roof", h: ["One body, no division (schisma)", "ஒரே சரீரம், பிரிவினை (ஸ்கிஸ்மா) இல்லை"], r: "1 Cor 12:24–25; Eph 2:21–22", p: ["\"God composed the body, having given greater honour to that part which lacks it, that there should be no schism in the body.\" The whole building, fitted together, grows into a holy temple in the Lord.", "\"சரீரத்திலே பிரிவினையில்லாமல்... குறைவுள்ளதற்கு அதிக கனத்தைக் கொடுத்து, தேவன் சரீரத்தை இசைவாய்ச் சேர்த்திருக்கிறார்.\" இசைவாய் இணைக்கப்பட்ட முழுக் கட்டடமும் கர்த்தருக்குள் பரிசுத்த ஆலயமாக வளருகிறது."] }] }
+      ] },
+
+    { id: "apos-four", type: "steps", title: ["Four reasons the ordinals are not a scale of worth", "வரிசை எண்கள் மதிப்பின் அளவுகோல் அல்ல என்பதற்கு நான்கு காரணங்கள்"], short: ["Four reasons", "நான்கு காரணங்கள்"],
+      items: [
+        { h: ["The shape of the list", "பட்டியலின் வடிவம்"], r: "1 Cor 12:28; Eph 2:20", p: ["Paul ranks only the first three, described as persons, then moves with *epeita* to impersonal functions. The ranked ministries are ordered by their place in founding and building the community. Ephesians 2:20 uses the same architectural language: the order of foundation, not who has risen highest.", "பவுல் நபர்களாக விவரிக்கப்பட்ட முதல் மூன்றை மட்டுமே வரிசைப்படுத்தி, பிறகு *எப்பெய்ட்டா* மூலம் நபரல்லாத செயல்பாடுகளுக்கு நகர்கிறார். வரிசைப்படுத்தப்பட்ட ஊழியங்கள் சமூகத்தை நிறுவுவதிலும் கட்டுவதிலும் அவற்றின் இடத்தால் ஒழுங்குபடுத்தப்படுகின்றன. எபேசியர் 2:20 அதே கட்டடக் கலை மொழியைப் பயன்படுத்துகிறது: யார் உயர்ந்தார் என்பதல்ல, அஸ்திவாரத்தின் வரிசை."] },
+        { h: ["The immediate context", "உடனடிச் சூழல்"], r: "1 Cor 12:11, 22–25", p: ["Just before, Paul says the weaker members are indispensable, God gives greater honour to parts that lack it, and He arranged the body so there would be no division. Reading verse 28 as a ranking of prestige makes Paul contradict what he has just argued. And the Spirit apportions \"as He wills\": a gift given at the Spirit's discretion cannot become grounds for the recipient's distinction.", "அதற்குச் சற்று முன்பு, பலவீனமான அவயவங்கள் அவசியமானவை, குறைவுள்ளதற்குத் தேவன் அதிக கனம் கொடுக்கிறார், பிரிவினை இல்லாதபடி சரீரத்தை அமைத்தார் என்று பவுல் சொல்கிறார். 28-ஆம் வசனத்தை மதிப்பின் தரவரிசையாக வாசித்தால், அவர் இப்போதுதான் வாதித்ததற்கே பவுல் முரண்படுவார். ஆவியானவர் \"தமது சித்தத்தின்படியே\" பகிர்ந்தளிக்கிறார்: ஆவியின் விருப்பப்படி கொடுக்கப்பட்ட வரம் பெறுபவரின் மேன்மைக்கு ஆதாரமாக முடியாது."] },
+        { h: ["The questions that follow", "தொடரும் கேள்விகள்"], r: "1 Cor 12:29–30", p: ["Introduced with *mē*, they expect the answer no: \"Not all are apostles, are they?\" Their point is the necessary diversity of the body, not a hierarchy within it.", "*மே* என்று தொடங்குவதால் அவை \"இல்லை\" என்ற பதிலை எதிர்பார்க்கின்றன: \"எல்லாரும் அப்போஸ்தலர்களா?\" அவற்றின் கருத்து சரீரத்தின் அவசியமான பன்முகத்தன்மை, அதற்குள் படிநிலை அல்ல."] },
+        { h: ["The only measure: upbuilding under love", "ஒரே அளவுகோல்: அன்பின் கீழ் பக்திவிருத்தி"], r: "1 Cor 12:31; 13:1–13; 14:1–5", p: ["When Paul speaks of \"greater gifts\", his only criterion is *oikodomē*, the building up of the community, and he immediately places every charism under \"the still more excellent way\" of love. In 1 Corinthians the measure of value is edification under love. Status plays no part.", "பவுல் \"மேன்மையான வரங்களைப்\" பற்றிப் பேசும்போது, அவருடைய ஒரே அளவுகோல் *ஒய்கொடொமே*, சமூகத்தைக் கட்டியெழுப்புதல்; உடனே ஒவ்வொரு வரத்தையும் அன்பு என்ற \"அதிக மேன்மையான வழியின்\" கீழ் வைக்கிறார். 1 கொரிந்தியரில் மதிப்பின் அளவுகோல் அன்பின் கீழ் பக்திவிருத்தி. அந்தஸ்துக்கு இடமே இல்லை."] }
+      ] },
+
+    { id: "apos-paul", type: "descent", title: ["Authority in the form of the cross: Paul's descent", "சிலுவை வடிவிலான அதிகாரம்: பவுலின் இறக்கம்"], short: ["Cruciform authority", "சிலுவை வடிவ அதிகாரம்"],
+      lead: ["Part IV · A status ladder climbs up. Paul's own description of apostleship walks down. Press play and follow the stairs to the cross.", "பகுதி IV · அந்தஸ்தின் ஏணி மேலே ஏறுகிறது. அப்போஸ்தலத்துவம் பற்றிய பவுலின் சொந்த விவரிப்பு கீழே இறங்குகிறது. இயக்கி, படிகளைப் பின்பற்றிச் சிலுவைக்குச் செல்லுங்கள்."],
+      items: [
+        { h: ["\"Grace and apostleship\"", "\"கிருபையும் அப்போஸ்தல ஊழியமும்\""], r: "Rom 1:5", p: ["Apostleship is a particular form that grace takes, not an achievement.", "அப்போஸ்தலத்துவம் கிருபை எடுக்கும் ஒரு குறிப்பிட்ட வடிவம், சாதனை அல்ல."] },
+        { h: ["\"The least of the apostles\"", "\"அப்போஸ்தலரெல்லாரிலும் சிறியவன்\""], r: "1 Cor 15:9–10", p: ["\"Unfit to be called an apostle... but by the grace of God I am what I am.\"", "\"அப்போஸ்தலன் என்று அழைக்கப்படுவதற்கும் பாத்திரனல்ல... ஆனாலும் நான் இருக்கிறது தேவகிருபையினாலே இருக்கிறேன்.\""] },
+        { h: ["\"Less than the least of all the saints\"", "\"பரிசுத்தவான்கள் எல்லாரிலும் சிறியவனிலும் சிறியவன்\""], r: "Eph 3:8", p: ["The commission is given to someone who places himself below every believer, not above them.", "எல்லா விசுவாசிகளுக்கும் மேலாக அல்ல, கீழே தன்னை வைக்கும் ஒருவருக்கே இந்தப் பணி கொடுக்கப்படுகிறது."] },
+        { h: ["\"Last of all, like men condemned to die\"", "\"மரணத்துக்குக் குறிக்கப்பட்டவர்களைப்போல் கடைசியானவர்கள்\""], r: "1 Cor 4:9", p: ["The apostles are put on display as a spectacle to the world, the opposite of a platform.", "அப்போஸ்தலர் உலகத்துக்கு வேடிக்கையாகக் காட்டப்படுகிறார்கள்; மேடைக்கு நேர் எதிர்."] },
+        { h: ["\"Power made perfect in weakness\"", "\"பலவீனத்திலே பெலன் பூரணமாய் விளங்கும்\""], r: "2 Cor 12:9–12", p: ["Even \"the signs of an apostle\" were performed \"in all endurance\" (*en pasē hypomonē*).", "\"அப்போஸ்தலனுக்குரிய அடையாளங்களும்\" \"எல்லாப் பொறுமையோடும்\" (*என் பாசே ஹுப்பொமொனே*) நடப்பிக்கப்பட்டன."] }
+      ],
+      end: { h: ["Cruciformity: the mind of Christ", "சிலுவை வடிவம்: கிறிஸ்துவின் சிந்தை"], r: "Phil 2:5–8; Gal 2:6", p: [["Michael Gorman calls Paul's spirituality \"cruciformity\": authority conforms to the crucified Christ, who emptied and humbled Himself. It does not stand above that pattern.", "பவுலின் ஆவிக்குரிய தன்மையை மைக்கேல் கோர்மன் \"சிலுவை வடிவம்\" என்கிறார்: தம்மைத்தாமே வெறுமையாக்கித் தாழ்த்திய சிலுவையில் அறையப்பட்ட கிறிஸ்துவுக்கு அதிகாரம் ஒத்துப்போகிறது. அது அந்த மாதிரிக்கு மேலே நிற்பதில்லை."], ["Galatians 2:6 states the principle: those who \"seemed to be something\" made no difference to Paul, \"for God shows no partiality\".", "கலாத்தியர் 2:6 கொள்கையைச் சொல்கிறது: \"எண்ணப்பட்டவர்கள்\" எப்படிப்பட்டவர்களாயிருந்தாலும் பவுலுக்கு அதனால் ஒன்றுமில்லை, \"தேவன் முகதாட்சிணியமுள்ளவரல்லவே\"."]] } },
+
+    { id: "apos-super", type: "vs", title: ["The \"super-apostles\" and Paul: the earliest critique", "\"மிகப்பிரதான அப்போஸ்தலர்களும்\" பவுலும்: முதல் விமர்சனம்"], short: ["Super-apostles", "மிகப்பிரதான அப்."],
+      lead: ["In 2 Corinthians 10–13 we have the earliest Christian critique of apostolic self-exaltation, and it comes from an apostle. The opponents' kind of exaltation is exactly what Paul treats as a mark of false apostleship (11:13).", "2 கொரிந்தியர் 10–13-ல் அப்போஸ்தல சுய உயர்வுக்கு எதிரான முதல் கிறிஸ்தவ விமர்சனம் உள்ளது; அது ஓர் அப்போஸ்தலரிடமிருந்தே வருகிறது. எதிராளிகளின் வகை உயர்வையே கள்ள அப்போஸ்தலத்துவத்தின் அடையாளமாகப் பவுல் கருதுகிறார் (11:13)."],
+      left: { h: ["Hoi hyperlian apostoloi (11:5; 12:11)", "ஹொய் ஹுப்பர்லியான் அப்போஸ்தொலொய் (11:5; 12:11)"], items: [
+        ["Letters of recommendation (3:1; 10:12)", "சிபாரிசுக் கடிதங்கள் (3:1; 10:12)"],
+        ["Rhetorical polish (11:6)", "சொல்வன்மை (11:6)"],
+        ["Visionary experiences as credentials (12:1)", "தகுதிச் சான்றாகத் தரிசன அனுபவங்கள் (12:1)"],
+        ["A commanding presence (10:10)", "ஆளுமையான தோற்றம் (10:10)"],
+        ["Exercising control over the church (11:20)", "சபையின் மேல் அதிகாரம் செலுத்துதல் (11:20)"]
+      ] },
+      right: { h: ["Paul's reply", "பவுலின் பதில்"], items: [
+        ["\"Our sufficiency is from God\" (3:5)", "\"எங்கள் தகுதி தேவனால் உண்டாயிருக்கிறது\" (3:5)"],
+        ["He boasts in weakness (11:30)", "பலவீனத்தில் மேன்மைபாராட்டுகிறார் (11:30)"],
+        ["Lists sufferings, not successes (11:23–29)", "வெற்றிகளை அல்ல, பாடுகளைப் பட்டியலிடுகிறார் (11:23–29)"],
+        ["\"My grace is sufficient for you\" (12:9)", "\"என் கிருபை உனக்குப் போதும்\" (12:9)"],
+        ["Authority given \"for building up, not for destroying\" (10:8)", "\"நிர்மூலமாக்குவதற்கல்ல, பக்திவிருத்திக்கே\" கொடுக்கப்பட்ட அதிகாரம் (10:8)"]
+      ] } },
+
+    { id: "apos-sent", type: "flow", title: ["Commissioned agency: whose authority is it?", "ஒப்படைக்கப்பட்ட பணி: அதிகாரம் யாருடையது?"], short: ["The one sent", "அனுப்பப்பட்டவர்"],
+      lead: ["John N. Collins showed that *diakonia* primarily means commissioned agency: acting as the representative of someone who sends. That corrects a sentimental \"servant leadership\" reading, and it strengthens the argument.", "*டியாக்கொனியா* முதன்மையாக ஒப்படைக்கப்பட்ட பணியைக் குறிக்கிறது என்று ஜான் என். காலின்ஸ் காட்டினார்: அனுப்புகிறவரின் பிரதிநிதியாகச் செயல்படுதல். இது உணர்ச்சிவசமான \"ஊழியத் தலைமை\" வாசிப்பைத் திருத்துகிறது, வாதத்தையும் பலப்படுத்துகிறது."],
+      steps: [
+        { h: ["The Sender", "அனுப்புகிறவர்"], p: ["\"As the Father has sent Me, I also send you\" (John 20:21).", "\"பிதா என்னை அனுப்பினதுபோல நானும் உங்களை அனுப்புகிறேன்\" (யோவான் 20:21)."], r: "John 20:21" },
+        { h: ["The apostolos: \"one sent\"", "அப்போஸ்தொலோஸ்: \"அனுப்பப்பட்டவர்\""], p: ["An agent under commission. The apostolos has no authority of his own.", "பணி ஒப்படைக்கப்பட்ட முகவர். அப்போஸ்தொலோஸுக்குச் சொந்த அதிகாரம் இல்லை."], r: "John 13:16" },
+        { h: ["Under the gospel, not above it", "சுவிசேஷத்தின் கீழ், அதற்கு மேல் அல்ல"], p: ["John Howard Schütz: for Paul, apostolic authority is the authority of the gospel.", "ஜான் ஹோவர்ட் ஷூட்ஸ்: பவுலுக்கு, அப்போஸ்தல அதிகாரம் சுவிசேஷத்தின் அதிகாரமே."], r: "Gal 1:8", side: { h: ["Test", "சோதனை"], p: ["\"Even if we, or an angel from heaven, preach any other gospel... let him be accursed.\" The apostle is accountable to the message.", "\"நாங்களாவது, வானத்திலிருந்து வருகிற ஒரு தூதனாவது... வேறொரு சுவிசேஷத்தை உங்களுக்குப் பிரசங்கித்தால் அவன் சபிக்கப்பட்டவனாயிருக்கக்கடவன்.\" அப்போஸ்தலர் செய்திக்குப் பொறுப்பானவர்."] } },
+        { kind: "end", h: ["Real authority, no personal elevation", "உண்மையான அதிகாரம், தனிப்பட்ட உயர்வு இல்லை"], p: ["The authority belongs entirely to the One who sends. The New Testament consistently separates real authority from personal elevation.", "அதிகாரம் முழுவதும் அனுப்புகிறவருக்கே உரியது. உண்மையான அதிகாரத்தையும் தனிப்பட்ட உயர்வையும் புதிய ஏற்பாடு தொடர்ந்து பிரித்தே வைக்கிறது."] }
+      ] },
+
+    { id: "apos-didache", type: "decide", title: ["Early discernment: the Didache test", "ஆதிப் பகுத்தறிவு: டிடாக்கே சோதனை"], short: ["Didache test", "டிடாக்கே சோதனை"],
+      lead: ["Part V · The earliest church order we have (Didache 11.3–6) assumes apostolic ministry is both welcome and testable. Walk through its test.", "பகுதி V · நம்மிடமுள்ள மிகப் பழைய சபை ஒழுங்கு (டிடாக்கே 11.3–6), அப்போஸ்தல ஊழியம் வரவேற்கத்தக்கது, சோதிக்கத்தக்கது என்று இரண்டையும் கருதுகிறது. அதன் சோதனையைப் பின்பற்றுங்கள்."],
+      start: "a",
+      nodes: {
+        a: { q: ["A travelling apostle arrives. How is he received?", "ஒரு பயண அப்போஸ்தலர் வருகிறார். அவர் எப்படி ஏற்றுக்கொள்ளப்படுகிறார்?"], opts: [{ l: ["Welcome him \"as the Lord\"", "அவரைக் \"கர்த்தரைப்போல\" வரவேற்கவும்"], to: "b" }] },
+        b: { q: ["How long does he stay?", "அவர் எவ்வளவு காலம் தங்குகிறார்?"], opts: [{ l: ["One day, or two if needed", "ஒரு நாள், தேவையானால் இரண்டு"], to: "c" }, { l: ["Three days or more", "மூன்று நாட்கள் அல்லது அதற்கு மேல்"], to: "r1" }] },
+        c: { q: ["When he leaves, what does he ask for?", "அவர் புறப்படும்போது என்ன கேட்கிறார்?"], opts: [{ l: ["Only bread for the road", "வழிக்கு அப்பம் மட்டும்"], to: "r2" }, { l: ["Money", "பணம்"], to: "r1" }] },
+        r1: { end: true, h: ["Judged a false prophet", "கள்ளத் தீர்க்கதரிசியாக நியாயந்தீர்க்கப்படுகிறார்"], r: "Didache 11.5–6; 2 Cor 11:20", p: ["The Didache treats self-aggrandisement, staying to be maintained and asking for money, as a sign of counterfeit ministry.", "சுய உயர்வு, பராமரிக்கப்படத் தங்குதல், பணம் கேட்டல் ஆகியவற்றைப் போலி ஊழியத்தின் அடையாளமாக டிடாக்கே கருதுகிறது."] },
+        r2: { end: true, h: ["Received with thanks, and sent on", "நன்றியோடு ஏற்று, அனுப்பிவைக்கப்படுகிறார்"], r: "Didache 11.4–6; Matt 10:8–10", p: [["Welcome and testing go together. Hans von Campenhausen traced how the early tension between charismatic ministry and institutional office later resolved into a hierarchy of status.", "வரவேற்பும் சோதனையும் இணைந்தே செல்கின்றன. கரிஸ்மாட்டிக் ஊழியத்துக்கும் நிறுவனப் பதவிக்கும் இடையேயான ஆரம்பப் பதற்றம் பின்னர் அந்தஸ்தின் படிநிலையாக எப்படித் தீர்ந்தது என்பதை ஹான்ஸ் வான் காம்பென்ஹவுசன் ஆராய்ந்தார்."], ["That later development may explain how churches settled questions of order. It cannot be read back into the apostolic writings as their meaning.", "சபைகள் ஒழுங்கின் கேள்விகளை எப்படித் தீர்த்தன என்பதை அந்தப் பிற்கால வளர்ச்சி விளக்கலாம். ஆனால் அதை அப்போஸ்தல எழுத்துக்களின் அர்த்தமாகப் பின்னோக்கி வாசிக்க முடியாது."]] }
+      } },
+
+    { id: "apos-order", type: "vs", title: ["Order without rank", "படிநிலையில்லாத ஒழுங்கு"], short: ["Order, not rank", "ஒழுங்கு, படிநிலை அல்ல"],
+      lead: ["Part VI · Paul wants everything done \"decently and in order\" (1 Cor 14:40). Differentiated ministries belong to the body's health. But differentiating function (*munus*) does not mean grading dignity (*dignitas*).", "பகுதி VI · எல்லாம் \"நல்லொழுக்கமாயும் கிரமமாயும்\" நடக்க வேண்டும் என்று பவுல் விரும்புகிறார் (1 கொரிந்தியர் 14:40). வேறுபட்ட ஊழியங்கள் சரீரத்தின் ஆரோக்கியத்துக்குரியவை. ஆனால் செயல்பாட்டை (*முனுஸ்*) வேறுபடுத்துவது மதிப்பை (*டிக்னிடாஸ்*) தரம் பிரிப்பது அல்ல."],
+      left: { h: ["Rank (dignitas)", "படிநிலை (டிக்னிடாஸ்)"], items: [
+        ["A pyramid of offices", "பதவிகளின் பிரமிடு"],
+        ["Title tells how high a minister has risen", "ஊழியர் எவ்வளவு உயர்ந்தார் என்று பட்டம் சொல்கிறது"],
+        ["Recognition confers standing", "அங்கீகாரம் அந்தஸ்தை அளிக்கிறது"],
+        ["Authority flows down from the top person", "மேலுள்ள நபரிடமிருந்து அதிகாரம் கீழே பாய்கிறது"],
+        ["Some gifts inflated, others neglected", "சில வரங்கள் மிகைப்படுத்தப்படுகின்றன, மற்றவை புறக்கணிக்கப்படுகின்றன"]
+      ] },
+      right: { h: ["Order (taxis · munus)", "ஒழுங்கு (டாக்ஸிஸ் · முனுஸ்)"], items: [
+        ["Käsemann: charisma is the basic principle of order; every baptised believer bears a charism", "கேஸ்மான்: கிருபை வரமே ஒழுங்கின் அடிப்படைக் கொள்கை; ஞானஸ்நானம் பெற்ற ஒவ்வொரு விசுவாசியும் வரம் சுமப்பவர்"],
+        ["Ministry is grounded in grace, and grace cannot be graded", "ஊழியம் கிருபையில் வேரூன்றியது; கிருபையைத் தரம் பிரிக்க முடியாது"],
+        ["Volf: structure lies in the reciprocal relations of Spirit-gifted persons, as in the Trinity", "வோல்ஃப்: திரித்துவத்தைப் போல, ஆவியால் வரம் பெற்ற நபர்களின் பரஸ்பர உறவுகளில் அமைப்பு உள்ளது"],
+        ["Recognition discerns a grace Christ already gave", "கிறிஸ்து ஏற்கனவே கொடுத்த கிருபையை அங்கீகாரம் பகுத்தறிகிறது"],
+        ["Each grace (apostolic, prophetic, evangelistic, pastoral, teaching) neither inflated nor neglected", "ஒவ்வொரு கிருபையும் (அப்போஸ்தல, தீர்க்கதரிசன, சுவிசேஷ, மேய்ப்பு, போதனை) மிகைப்படுத்தப்படுவதுமில்லை, புறக்கணிக்கப்படுவதுமில்லை"]
+      ] } },
+
+    { id: "apos-recognise", type: "flow", title: ["How the Church recognises an apostle", "சபை ஓர் அப்போஸ்தலரை எப்படி அங்கீகரிக்கிறது"], short: ["Recognition", "அங்கீகாரம்"],
+      steps: [
+        { h: ["Christ gives the grace", "கிறிஸ்து கிருபையைக் கொடுக்கிறார்"], p: ["The gift exists before anyone names it.", "யாரும் பெயரிடுவதற்கு முன்பே வரம் இருக்கிறது."], r: "Eph 4:7, 11" },
+        { h: ["The Spirit apportions as He wills", "ஆவியானவர் தமது சித்தப்படி பகிர்ந்தளிக்கிறார்"], r: "1 Cor 12:11" },
+        { h: ["The Church discerns", "சபை பகுத்தறிகிறது"], p: ["By fruit, character, the gospel preached, and the upbuilding of the body; criteria carefully defended from Scripture and tradition.", "கனி, குணம், பிரசங்கிக்கப்படும் சுவிசேஷம், சரீரத்தின் பக்திவிருத்தி மூலம்; வேதத்தாலும் பாரம்பரியத்தாலும் கவனமாக நிறுவப்பட்ட அளவுகோல்கள்."], r: "Acts 13:1–3; Gal 2:9", side: { h: ["Not: conferring standing", "அல்ல: அந்தஸ்து அளித்தல்"], p: ["Recognition does not create rank or elevation.", "அங்கீகாரம் படிநிலையையோ உயர்வையோ உருவாக்குவதில்லை."] } },
+        { h: ["Gratefully acknowledges it", "நன்றியோடு ஒப்புக்கொள்கிறது"], p: ["For the sake of its own life, as an act of reception.", "தன் சொந்த வாழ்வுக்காக, பெற்றுக்கொள்ளும் செயலாக."] },
+        { kind: "end", h: ["Stewardship and accountability", "உக்கிராணத்துவமும் பொறுப்புக்கூறலும்"], p: ["Recognition brings accountability, not elevation.", "அங்கீகாரம் உயர்வை அல்ல, பொறுப்புக்கூறலைக் கொண்டுவருகிறது."], r: "1 Cor 4:1–2" }
+      ] },
+
+    { id: "apos-voices", type: "cards", title: ["Voices in the conversation", "இந்த உரையாடலின் குரல்கள்"], short: ["Scholars", "அறிஞர்கள்"],
+      lead: ["The scholars and sources behind the argument. Open a card for the key idea.", "இந்த வாதத்தின் பின்னுள்ள அறிஞர்களும் ஆதாரங்களும். முக்கியக் கருத்துக்கு ஓர் அட்டையைத் திறங்கள்."],
+      items: [
+        { tag: ["Movement", "இயக்கம்"], h: ["C. Peter Wagner", "சி. பீட்டர் வாக்னர்"], p: ["Described the \"New Apostolic Reformation\".", "\"புதிய அப்போஸ்தலிக்கச் சீர்திருத்தத்தை\" விவரித்தார்."], more: [["Wagner's work popularised the recovery of apostles as governmental leaders over networks of churches, the model this study questions.", "சபைகளின் வலையமைப்புகளின் மேல் ஆட்சித் தலைவர்களாக அப்போஸ்தலரை மீட்டெடுப்பதை வாக்னரின் பணி பிரபலமாக்கியது; இந்தப் படிப்பு கேள்வி கேட்கும் மாதிரி இதுவே."]] },
+        { tag: ["Cruciformity", "சிலுவை வடிவம்"], h: ["Michael J. Gorman", "மைக்கேல் ஜே. கோர்மன்"], p: ["*Cruciformity: Paul's Narrative Spirituality of the Cross* (2001).", "*Cruciformity: Paul's Narrative Spirituality of the Cross* (2001)."], more: [["For Paul, every expression of power and authority is shaped by the self-emptying of Christ (Phil 2:5–8).", "பவுலுக்கு, வல்லமை, அதிகாரத்தின் ஒவ்வொரு வெளிப்பாடும் கிறிஸ்துவின் சுய வெறுமையாக்கலால் வடிவமைக்கப்படுகிறது (பிலிப்பியர் 2:5–8)."]] },
+        { tag: ["Diakonia", "டியாக்கொனியா"], h: ["John N. Collins", "ஜான் என். காலின்ஸ்"], p: ["*Diakonia: Re-interpreting the Ancient Sources* (1990).", "*Diakonia: Re-interpreting the Ancient Sources* (1990)."], more: [["*Diakonia* means commissioned agency, acting for a sender, rather than menial service. The authority belongs to the one who sends.", "*டியாக்கொனியா* என்பது தாழ்ந்த வேலையை அல்ல, அனுப்புகிறவருக்காகச் செயல்படும் ஒப்படைக்கப்பட்ட பணியைக் குறிக்கிறது. அதிகாரம் அனுப்புகிறவருக்கே உரியது."]] },
+        { tag: ["Authority", "அதிகாரம்"], h: ["John Howard Schütz", "ஜான் ஹோவர்ட் ஷூட்ஸ்"], p: ["*Paul and the Anatomy of Apostolic Authority* (1975).", "*Paul and the Anatomy of Apostolic Authority* (1975)."], more: [["Apostolic authority is the authority of the gospel; the apostle stands under it, not above it.", "அப்போஸ்தல அதிகாரம் சுவிசேஷத்தின் அதிகாரம்; அப்போஸ்தலர் அதன் கீழ் நிற்கிறார், அதற்கு மேல் அல்ல."]] },
+        { tag: ["History", "வரலாறு"], h: ["Hans von Campenhausen", "ஹான்ஸ் வான் காம்பென்ஹவுசன்"], p: ["*Ecclesiastical Authority and Spiritual Power* (1953; ET 1969).", "*Ecclesiastical Authority and Spiritual Power* (1953; ஆங். 1969)."], more: [["Traces how charismatic ministry and institutional office moved toward a hierarchy of status in the early centuries.", "ஆரம்ப நூற்றாண்டுகளில் கரிஸ்மாட்டிக் ஊழியமும் நிறுவனப் பதவியும் அந்தஸ்தின் படிநிலையை நோக்கி எப்படி நகர்ந்தன என்று ஆராய்கிறார்."]] },
+        { tag: ["Charisma", "கிருபை வரம்"], h: ["Ernst Käsemann", "எர்ன்ஸ்ட் கேஸ்மான்"], p: ["\"Ministry and Community in the New Testament\" (1964).", "\"Ministry and Community in the New Testament\" (1964)."], more: [["Charisma is the basic principle of order in Pauline ecclesiology: every baptised believer is a bearer of charism.", "பவுலின் சபையியலில் கிருபை வரமே ஒழுங்கின் அடிப்படைக் கொள்கை: ஞானஸ்நானம் பெற்ற ஒவ்வொரு விசுவாசியும் வரம் சுமப்பவர்."]] },
+        { tag: ["Trinity", "திரித்துவம்"], h: ["Miroslav Volf", "மிரோஸ்லாவ் வோல்ஃப்"], p: ["*After Our Likeness* (1998).", "*After Our Likeness* (1998)."], more: [["A participative ecclesiology: the Church's structure mirrors the reciprocal relations of the Trinity, not a pyramid of offices.", "பங்கேற்பு சபையியல்: சபையின் அமைப்பு பதவிகளின் பிரமிடை அல்ல, திரித்துவத்தின் பரஸ்பர உறவுகளைப் பிரதிபலிக்கிறது."]] },
+        { tag: ["Church order", "சபை ஒழுங்கு"], h: ["The Didache", "டிடாக்கே"], p: ["c. AD 100, chapter 11.", "ஏறக்குறைய கி.பி. 100, அதிகாரம் 11."], more: [["Receive an apostle as the Lord, but test him: staying three days or asking for money marks a false prophet.", "அப்போஸ்தலரைக் கர்த்தரைப்போல ஏற்றுக்கொள்ளுங்கள், ஆனால் சோதியுங்கள்: மூன்று நாள் தங்குதல் அல்லது பணம் கேட்டல் கள்ளத் தீர்க்கதரிசியின் அடையாளம்."]] }
+      ] },
+
+    { id: "apos-conclusion", type: "prose", title: ["Conclusion: a privilege of grace", "முடிவுரை: கிருபையின் சிலாக்கியம்"], short: ["Conclusion", "முடிவுரை"],
+      lead: ["Part VII", "பகுதி VII"],
+      paras: [
+        ["The apostolic is a privilege of grace. It is an undeserved trust, exercised under commission, measured by the upbuilding of the body and conformed to the pattern of the cross. The Church is right to recognise it and wrong to exalt it.", "அப்போஸ்தலத்துவம் கிருபையின் சிலாக்கியம். அது தகுதியில்லாமல் பெற்ற பொறுப்பு; ஒப்படைக்கப்பட்ட பணியின் கீழ் செயல்படுத்தப்படுகிறது, சரீரத்தின் பக்திவிருத்தியால் அளக்கப்படுகிறது, சிலுவையின் மாதிரிக்கு ஒத்துப்போகிறது. அதை அங்கீகரிப்பதில் சபை சரியானது; அதை உயர்த்துவதில் தவறானது."],
+        ["The central question can now be put precisely. **If the apostolic title has come chiefly to tell us how high a minister has risen, what has become of the gift Christ gave for the whole body?** To exalt the apostle above the other members is not to honour the apostolic. It is to forget what the apostolic is.", "மையக் கேள்வியை இப்போது துல்லியமாகக் கேட்கலாம். **ஓர் ஊழியர் எவ்வளவு உயர்ந்திருக்கிறார் என்பதைச் சொல்வதே அப்போஸ்தலப் பட்டத்தின் முக்கிய வேலையாகிவிட்டால், முழுச் சரீரத்துக்காகக் கிறிஸ்து கொடுத்த வரத்துக்கு என்ன ஆனது?** மற்ற உறுப்பினர்களுக்கு மேலாக அப்போஸ்தலரை உயர்த்துவது அப்போஸ்தலத்துவத்தைக் கனப்படுத்துவது அல்ல. அப்போஸ்தலத்துவம் என்னவென்பதை மறப்பதே."]
+      ],
+      verses: [
+        { t: ["Let a man so consider us, as servants of Christ and stewards of the mysteries of God. Moreover it is required in stewards that one be found faithful.", "இவ்விதமாக, எந்த மனுஷனும் எங்களைக் கிறிஸ்துவின் ஊழியக்காரரென்றும், தேவனுடைய இரகசியங்களின் உக்கிராணக்காரரென்றும் எண்ணக்கடவன். மேலும், உக்கிராணக்காரன் உண்மையுள்ளவனென்று காணப்படுவது அவனுக்கு அவசியமாம்."], r: "1 Cor 4:1–2" },
+        { t: ["Whoever desires to become great among you, let him be your servant.", "உங்களில் பெரியவனாயிருக்க விரும்புகிறவன் உங்களுக்குப் பணிவிடைக்காரனாயிருக்கக்கடவன்."], r: "Matt 20:26" }
+      ] }
+  ];
+
+  var qi = st.sections.map(function (s) { return s.id; }).indexOf("quiz");
+  Array.prototype.splice.apply(st.sections, [qi, 0].concat(A));
+  st.sections[st.sections.length - 1].items.push(
+    { q: ["In Ephesians 4:8 Paul adapts Psalm 68:18. What changes?", "எபேசியர் 4:8-ல் பவுல் சங்கீதம் 68:18-ஐத் தழுவுகிறார். என்ன மாறுகிறது?"], o: [["\"Received gifts\" becomes \"gave gifts\"", "\"வரங்களைப் பெற்றார்\" என்பது \"வரங்களைக் கொடுத்தார்\" ஆகிறது"], ["Apostles become prophets", "அப்போஸ்தலர் தீர்க்கதரிசிகளாகிறார்கள்"], ["Nothing changes", "ஒன்றும் மாறவில்லை"]], a: 0, w: ["The conqueror receiving tribute becomes the conqueror distributing the spoils: the ministries are Christ's gifts to His people.", "கப்பம் பெறும் வெற்றியாளர் கொள்ளைப்பொருளைப் பகிர்பவராகிறார்: ஊழியங்கள் தம் மக்களுக்குக் கிறிஸ்து கொடுத்த வரங்கள்."] },
+    { q: ["What does the word \"then\" (epeita) in 1 Cor 12:28 signal?", "1 கொரிந்தியர் 12:28-ல் \"பின்பு\" (எப்பெய்ட்டா) என்ற சொல் எதைக் காட்டுகிறது?"], o: [["A lower spiritual class of believers", "விசுவாசிகளின் தாழ்ந்த ஆவிக்குரிய வகுப்பு"], ["A shift from founding persons to impersonal functions", "நிறுவும் நபர்களிலிருந்து நபரல்லாத செயல்பாடுகளுக்கு மாற்றம்"], ["The end of the gifts", "வரங்களின் முடிவு"]], a: 1, w: ["The ranked ministries are ordered by their place in founding the community, like a foundation (Eph 2:20), not by personal standing.", "வரிசைப்படுத்தப்பட்ட ஊழியங்கள் தனிப்பட்ட அந்தஸ்தால் அல்ல, அஸ்திவாரம் போல (எபேசியர் 2:20) சமூகத்தை நிறுவுவதில் அவற்றின் இடத்தால் ஒழுங்குபடுத்தப்படுகின்றன."] },
+    { q: ["According to the Didache, which is a sign of a false apostle?", "டிடாக்கேயின்படி கள்ள அப்போஸ்தலரின் அடையாளம் எது?"], o: [["Staying one day", "ஒரு நாள் தங்குதல்"], ["Asking only for bread", "அப்பம் மட்டும் கேட்டல்"], ["Asking for money", "பணம் கேட்டல்"]], a: 2, w: ["Didache 11.6. Staying three days is also a mark of a false prophet.", "டிடாக்கே 11.6. மூன்று நாள் தங்குவதும் கள்ளத் தீர்க்கதரிசியின் அடையாளம்."] }
+  );
+})();
 
 PP.studies.push({
   id: "worship", n: 3, accent: "tide",
@@ -1248,7 +1509,7 @@ PP.studies[PP.studies.length - 1].sections.push(
   var uid = 0;
 
   /* ---------- section renderers ---------- */
-  var KIND = { prose: "read", cards: "explore", map: "visual map", cycle: "cycle", flow: "flowchart", decide: "decision tree", timeline: "timeline", lens: "perspectives", spectrum: "spectrum", flip: "flip cards", steps: "step by step", table: "comparison", matrix: "matrix", check: "self-check", scale: "balance", pyramid: "levels", wheel: "word wheel", builder: "builder", quiz: "quiz", vs: "contrast" };
+  var KIND = { prose: "read", cards: "explore", map: "visual map", cycle: "cycle", flow: "flowchart", decide: "decision tree", timeline: "timeline", lens: "perspectives", spectrum: "spectrum", flip: "flip cards", steps: "step by step", table: "comparison", matrix: "matrix", check: "self-check", scale: "balance", pyramid: "levels", wheel: "word wheel", builder: "builder", quiz: "quiz", vs: "contrast", morph: "transformation", gift: "animation", build: "foundation", descent: "descent" };
   var RENDER = {};
   var WIRE = {};
 
@@ -1544,6 +1805,101 @@ PP.studies[PP.studies.length - 1].sections.push(
       $("[data-out]", el).innerHTML = '<div class="verse">' + refEl(it.r) + H(it.promise) + '</div><div class="decl">' + H(it.decl) + "</div>" + (it.why ? '<p class="muted">' + H(it.why) + "</p>" : "");
     }
     el.addEventListener("click", function (e) { var b = e.target.closest("[data-b]"); if (b) pick(+b.getAttribute("data-b")); });
+    pick(0);
+  };
+
+  /* morph: the same nodes move between two arrangements (e.g. a ladder and a body) */
+  RENDER.morph = function (s) {
+    function box(n, i) {
+      var p = n.a, w = n.w || 150;
+      return '<g class="mn' + (n.head ? " head" : "") + '" data-m="' + i + '" style="transform:translate(' + p[0] + "px," + p[1] + 'px)"><rect x="' + (-w / 2) + '" y="-21" width="' + w + '" height="42" rx="' + (n.head ? 21 : 10) + '"/>' + wrapSvg(T(n.h), 0, 0, 22, 13) + "</g>";
+    }
+    var head = s.nodes.filter(function (n) { return n.head; })[0], lad = "", bod = "";
+    s.rails.forEach(function (x) { lad += '<line x1="' + x + '" y1="20" x2="' + x + '" y2="430"/>'; });
+    s.nodes.forEach(function (n) { if (!n.head) lad += '<line x1="' + s.rails[0] + '" y1="' + n.a[1] + '" x2="' + s.rails[1] + '" y2="' + n.a[1] + '"/>'; });
+    bod += '<ellipse cx="300" cy="290" rx="235" ry="118" class="ring"/>';
+    s.nodes.forEach(function (n) { if (!n.head) bod += '<path class="lig" d="M' + head.b[0] + " " + head.b[1] + " Q 300 " + ((head.b[1] + n.b[1]) / 2 + 30) + " " + n.b[0] + " " + n.b[1] + '"/>'; });
+    var svg = '<svg viewBox="0 0 600 450" role="img" aria-label="' + esc(T(s.title)) + '"><g class="m-lad">' + lad + '</g><g class="m-bod">' + bod + "</g>" + s.nodes.map(box).join("") + "</svg>";
+    return '<div class="morph st-0"><div class="chips">' + s.states.map(function (st, i) { return '<button class="chip" type="button" data-ms="' + i + '">' + H(st.name) + "</button>"; }).join("") + '<button class="btn ghost" type="button" data-mplay>▶ ' + U("playAnim") + '</button></div><div class="morph-grid"><div class="morph-fig">' + svg + '</div><div data-out></div></div></div>';
+  };
+  WIRE.morph = function (el, s) {
+    var cur = 0, timer = null, wrap = $(".morph", el);
+    function pick(i) {
+      cur = i; wrap.className = "morph st-" + i;
+      $$("[data-ms]", el).forEach(function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-ms") === i)); });
+      $$(".mn", el).forEach(function (g) { var n = s.nodes[+g.getAttribute("data-m")], p = i ? n.b : n.a; g.style.transform = "translate(" + p[0] + "px," + p[1] + "px)"; });
+      var st = s.states[i];
+      $("[data-out]", el).innerHTML = '<div class="panel hi detail"><span class="label">' + H(st.tag) + "</span><h3>" + H(st.name) + "</h3>" + refEl(st.r) + paras(L(st.p)) + "</div>";
+    }
+    el.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-ms]"); if (b) { clearInterval(timer); pick(+b.getAttribute("data-ms")); }
+      if (e.target.closest("[data-mplay]")) { clearInterval(timer); pick(0); timer = setInterval(function () { pick(cur ? 0 : 1); }, 3200); setTimeout(function () { pick(1); }, 900); }
+    });
+    pick(0);
+  };
+
+  /* gift: tokens flow along spokes, inward (received) or outward (given) */
+  RENDER.gift = function (s) {
+    return '<div class="giftbox"><div class="chips">' + s.states.map(function (st, i) { return '<button class="chip" type="button" data-gs="' + i + '">' + H(st.name) + "</button>"; }).join("") + '</div><div class="gift-grid"><div class="gift-fig" data-fig></div><div data-out></div></div></div>';
+  };
+  WIRE.gift = function (el, s) {
+    function svg(st, i) {
+      var n = s.people.length, cx = 300, cy = 200, r = 160, out = '<svg viewBox="0 0 600 400">';
+      s.people.forEach(function (p, k) {
+        var a = -Math.PI / 2 + k * 2 * Math.PI / n, x = cx + r * Math.cos(a), y = cy + r * 0.92 * Math.sin(a);
+        var d = i ? "M" + cx + " " + cy + " L" + x + " " + y : "M" + x + " " + y + " L" + cx + " " + cy;
+        out += '<path class="spoke" d="' + d + '"/>';
+        for (var j = 0; j < 2; j++) out += '<circle r="6" class="tok"><animateMotion dur="2.6s" begin="' + (k * 0.25 + j * 1.3) + 's" repeatCount="indefinite" path="' + d + '"/></circle>';
+        var lab = i ? T(s.people[k]) : T(s.tribute);
+        out += '<g class="gnode"><circle cx="' + x + '" cy="' + y + '" r="40"/>' + wrapSvg(lab, x, y, 12, 11.5) + "</g>";
+      });
+      out += '<g class="gcenter"><circle cx="' + cx + '" cy="' + cy + '" r="58"/>' + wrapSvg(T(s.center), cx, cy, 12, 14) + "</g></svg>";
+      return out;
+    }
+    function pick(i) {
+      $$("[data-gs]", el).forEach(function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-gs") === i)); });
+      var st = s.states[i];
+      $("[data-fig]", el).innerHTML = svg(st, i);
+      $("[data-fig]", el).className = "gift-fig " + (i ? "give" : "take");
+      $("[data-out]", el).innerHTML = '<div class="panel hi detail"><span class="label">' + H(st.tag) + "</span>" + (st.quote ? '<p class="gq">' + H(st.quote) + "</p>" : "") + refEl(st.r) + paras(L(st.p)) + "</div>";
+    }
+    el.addEventListener("click", function (e) { var b = e.target.closest("[data-gs]"); if (b) pick(+b.getAttribute("data-gs")); });
+    pick(0); setTimeout(function () { if (document.body.contains(el)) pick(1); }, 3500);
+  };
+
+  /* build: layers rise from the cornerstone up */
+  RENDER.build = function (s) {
+    var k = 0;
+    return '<div class="build"><div class="row"><button class="btn ghost" type="button" data-rebuild>⟳ ' + U("rebuild") + '</button></div><div class="build-grid"><div class="house">' + s.rows.map(function (row, ri) {
+      return '<div class="brow" style="--d:' + ri + '"><span class="blabel">' + H(row.label) + '</span><div class="bblocks">' + row.blocks.map(function (b) { return '<button type="button" class="brick ' + (b.kind || "") + '" data-bk="' + (k++) + '">' + (b.tag ? '<span class="ord">' + H(b.tag) + "</span>" : "") + H(b.h) + "</button>"; }).join("") + "</div></div>";
+    }).join("") + '</div><div data-out></div></div></div>';
+  };
+  WIRE.build = function (el, s) {
+    var flat = []; s.rows.forEach(function (r) { r.blocks.forEach(function (b) { flat.push(b); }); });
+    function pick(i) { $$(".brick", el).forEach(function (b) { b.classList.toggle("on", +b.getAttribute("data-bk") === i); }); var b = flat[i]; $("[data-out]", el).innerHTML = '<div class="panel hi detail">' + (b.tag ? '<span class="label">' + H(b.tag) + "</span>" : "") + "<h3>" + H(b.h) + "</h3>" + refEl(b.r) + paras(L(b.p)) + "</div>"; }
+    el.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-bk]"); if (b) pick(+b.getAttribute("data-bk"));
+      if (e.target.closest("[data-rebuild]")) { var h = $(".house", el); h.classList.remove("go"); void h.offsetWidth; h.classList.add("go"); }
+    });
+    $(".house", el).classList.add("go"); pick(s.start || 0);
+  };
+
+  /* descent: a staircase going down to the cross */
+  RENDER.descent = function (s) {
+    return '<div class="descent"><div class="stairs">' + s.items.map(function (it, i) { return '<button type="button" class="dstep" data-d="' + i + '" style="--i:' + i + '"><span class="ref">' + esc(R(it.r)) + "</span><b>" + H(it.h) + "</b></button>"; }).join("") + '<button type="button" class="dstep dcross" data-d="' + s.items.length + '" style="--i:' + s.items.length + '"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4v32M10 14h20" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><b>' + H(s.end.h) + '</b></button></div><div><div class="row"><button class="btn ghost" type="button" data-dplay>▼ ' + U("playAnim") + '</button></div><div data-out></div></div></div>';
+  };
+  WIRE.descent = function (el, s) {
+    var all = s.items.concat([s.end]), timer = null, cur = 0;
+    function pick(i) {
+      cur = i;
+      $$(".dstep", el).forEach(function (b) { var k = +b.getAttribute("data-d"); b.classList.toggle("on", k === i); b.classList.toggle("past", k < i); });
+      var it = all[i];
+      $("[data-out]", el).innerHTML = '<div class="panel hi detail' + (i === all.length - 1 ? " glow" : "") + '"><h3>' + H(it.h) + "</h3>" + refEl(it.r) + paras(L(it.p)) + "</div>";
+    }
+    el.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-d]"); if (b) { clearInterval(timer); pick(+b.getAttribute("data-d")); }
+      if (e.target.closest("[data-dplay]")) { clearInterval(timer); pick(0); timer = setInterval(function () { if (cur >= all.length - 1) clearInterval(timer); else pick(cur + 1); }, 2000); }
+    });
     pick(0);
   };
 
