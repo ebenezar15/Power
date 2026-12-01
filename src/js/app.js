@@ -64,7 +64,7 @@
   var uid = 0;
 
   /* ---------- section renderers ---------- */
-  var KIND = { prose: "read", cards: "explore", map: "visual map", cycle: "cycle", flow: "flowchart", decide: "decision tree", timeline: "timeline", lens: "perspectives", spectrum: "spectrum", flip: "flip cards", steps: "step by step", table: "comparison", matrix: "matrix", check: "self-check", scale: "balance", pyramid: "levels", wheel: "word wheel", builder: "builder", quiz: "quiz", vs: "contrast", morph: "transformation", gift: "animation", build: "foundation", descent: "descent" };
+  var KIND = { prose: "read", cards: "explore", map: "visual map", cycle: "cycle", flow: "flowchart", decide: "decision tree", timeline: "timeline", lens: "perspectives", spectrum: "spectrum", flip: "flip cards", steps: "step by step", table: "comparison", matrix: "matrix", check: "self-check", scale: "balance", pyramid: "levels", wheel: "word wheel", builder: "builder", quiz: "quiz", vs: "contrast", morph: "transformation", gift: "animation", build: "foundation", descent: "descent", analogy: "analogy", eras: "three dimensions" };
   var RENDER = {};
   var WIRE = {};
 
@@ -454,6 +454,43 @@
     el.addEventListener("click", function (e) {
       var b = e.target.closest("[data-d]"); if (b) { clearInterval(timer); pick(+b.getAttribute("data-d")); }
       if (e.target.closest("[data-dplay]")) { clearInterval(timer); pick(0); timer = setInterval(function () { if (cur >= all.length - 1) clearInterval(timer); else pick(cur + 1); }, 2000); }
+    });
+    pick(0);
+  };
+
+  /* analogy: two lanes compared row by row, revealed in sequence */
+  RENDER.analogy = function (s) {
+    return '<div class="analogy"><div class="row"><button class="btn ghost" type="button" data-aplay>▶ ' + U("playAnim") + '</button></div><div class="an-grid"><div class="an-h">' + H(s.lanes[0]) + '</div><div></div><div class="an-h">' + H(s.lanes[1]) + "</div>" + s.rows.map(function (r, i) {
+      return '<div class="an-c" data-ar="' + i + '"><b>' + H(r.a.h) + "</b>" + (r.a.p ? "<span>" + H(r.a.p) + "</span>" : "") + refEl(r.a.r) + '</div><div class="an-link" data-ar="' + i + '">' + H(r.link || "≈") + '</div><div class="an-c b" data-ar="' + i + '"><b>' + H(r.b.h) + "</b>" + (r.b.p ? "<span>" + H(r.b.p) + "</span>" : "") + refEl(r.b.r) + "</div>";
+    }).join("") + "</div>" + (s.punch ? '<div class="an-punch">' + H(s.punch) + "</div>" : "") + "</div>";
+  };
+  WIRE.analogy = function (el, s) {
+    var timer = null;
+    function lit(n) { $$("[data-ar]", el).forEach(function (c) { var k = +c.getAttribute("data-ar"); c.classList.toggle("on", k === n); c.classList.toggle("dim", n > -1 && k > n); }); var p = $(".an-punch", el); if (p) p.classList.toggle("on", n >= s.rows.length - 1); }
+    el.addEventListener("click", function (e) {
+      if (e.target.closest("[data-aplay]")) { clearInterval(timer); var i = 0; lit(0); timer = setInterval(function () { i++; if (i >= s.rows.length) { clearInterval(timer); lit(s.rows.length - 1); } else lit(i); }, 1800); return; }
+      var c = e.target.closest("[data-ar]"); if (c) { clearInterval(timer); lit(+c.getAttribute("data-ar")); }
+    });
+  };
+
+  /* eras: stations on a track with light travelling through them */
+  RENDER.eras = function (s) {
+    return '<div class="eras"><div class="era-track" style="--n:' + s.eras.length + '"><i class="era-beam"></i>' + s.eras.map(function (e, i) {
+      return '<button type="button" class="era" data-e="' + i + '"><span class="era-dot">' + (i + 1) + '</span><span class="label">' + H(e.tag) + "</span><b>" + H(e.h) + "</b></button>";
+    }).join("") + '</div><div class="row"><button class="btn ghost" type="button" data-eplay>▶ ' + U("playAnim") + '</button></div><div data-out></div></div>';
+  };
+  WIRE.eras = function (el, s) {
+    var timer = null, cur = 0;
+    function pick(i) {
+      cur = i;
+      $$(".era", el).forEach(function (b) { var k = +b.getAttribute("data-e"); b.classList.toggle("on", k === i); b.classList.toggle("past", k < i); });
+      $(".era-track", el).style.setProperty("--p", (s.eras.length > 1 ? i / (s.eras.length - 1) : 1));
+      var e = s.eras[i];
+      $("[data-out]", el).innerHTML = '<div class="panel hi detail"><span class="label">' + H(e.tag) + "</span><h3>" + H(e.h) + "</h3>" + refEl(e.r) + paras(L(e.p)) + (e.items ? '<div class="chips">' + e.items.map(function (x) { return '<span class="chip" style="cursor:default">' + H(x) + "</span>"; }).join("") + "</div>" : "") + "</div>";
+    }
+    el.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-e]"); if (b) { clearInterval(timer); pick(+b.getAttribute("data-e")); }
+      if (e.target.closest("[data-eplay]")) { clearInterval(timer); pick(0); timer = setInterval(function () { if (cur >= s.eras.length - 1) clearInterval(timer); else pick(cur + 1); }, 2600); }
     });
     pick(0);
   };
